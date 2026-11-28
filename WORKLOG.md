@@ -285,3 +285,7 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   - **So with FP's weights, no DP prompt variant (ours or Maryam's) is more diverse than FP on any task under the
     pre-registered test.** The only diversity, efficiency and validity differences in Maryam's DP runs come from the
     style LoRA (issue 2). Next: phase B (all arms to 100), started 07:29.
+- **2026-11-29 (26) Phase B, CIFAR-10 at 100 seeds** (paper's N): the 50-seed picture holds. RQ1 validity FP 90% /
+  DP 81% / dp-paper 86% (p=0.11 / 0.51); RQ2 low 94 / 91 / 91%; RQ3 low 69 / 61 / 54 it (p=0.38 / 0.066, both arms
+  slightly faster, n.s.). Pre-registered RQ6 test: all 8 CIFAR-10 tests n.s. (raw p >= 0.30; differences <= 0.009,
+  CIs within +-0.04). The paper's CIFAR-10 claims hold for effectiveness, not for diversity. Pizza to 100 running.
