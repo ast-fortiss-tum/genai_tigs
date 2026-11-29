@@ -289,3 +289,10 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   DP 81% / dp-paper 86% (p=0.11 / 0.51); RQ2 low 94 / 91 / 91%; RQ3 low 69 / 61 / 54 it (p=0.38 / 0.066, both arms
   slightly faster, n.s.). Pre-registered RQ6 test: all 8 CIFAR-10 tests n.s. (raw p >= 0.30; differences <= 0.009,
   CIs within +-0.04). The paper's CIFAR-10 claims hold for effectiveness, not for diversity. Pizza to 100 running.
+- **2026-11-30 (27) Phase B, pizza at 100 seeds.** Our DP: no difference from FP in anything (validity 77 / 65%,
+  p=0.086; RQ3 75 / 71 it; RQ6 all 4 tests p >= 0.52, differences <= 0.008). dp-paper keeps its style-LoRA effects
+  and they firm up: RQ3 slower at both levels (low 75 -> 120 it, p=6e-5; high 13 -> 19, p=0.0014); RQ6 ResNet +0.093 /
+  +0.079 (raw p 0.006 / 0.024, Holm 0.050 / 0.12, primary still not significant after correction), CLIP low +0.061
+  (Holm 0.0008). Since pizza dp-paper and our DP share every prompt (entry (25)), these are pure style-LoRA effects.
+  Note: phase C will rerun pizza nostyle to 100, which is by construction identical to pizza DP at 100 (a second
+  determinism check, ~5 GPU-h). Teddy to 100 running.
