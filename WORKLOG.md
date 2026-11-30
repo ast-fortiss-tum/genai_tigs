@@ -18,6 +18,12 @@ entry at the end of this file and update the sections above it.
   commits and pushes [docs/auto_results.md](docs/auto_results.md) (machine-written tables).
 - **RQ4 / RQ5:** recomputed from the raw MTurk answers that exist (pizza DP, CelebA DP + FP), issue 9.
 
+- **Bottom line at 100 seeds (CIFAR-10, pizza, teddy; entries (24)-(29)):** DP matches FP on effectiveness (RQ2)
+  and iterations (RQ3), but **no prompt-only DP arm is more diverse than FP** under the pre-registered RQ6 test (our
+  DP 0/12, dp-paper-nostyle 0/12 significant). Maryam's dp-paper is more diverse on ImageNet (ResNet 3/6 after Holm),
+  and that effect, her pizza slowdown and her teddy seed validity all disappear when her style LoRA is removed
+  (issue 2). Our DP / nostyle also lose teddy seeds (57-60% vs FP 91%, issue 4).
+
 ## 2. Setup
 
 **Arms** (all paired: seed n uses the same initial latent and the same class/attribute in every arm)
@@ -307,3 +313,13 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   - So the only arm with a robust diversity gain is the one with the style LoRA. For pizza it is proven to be the
     LoRA (identical prompts, entry (25)); for teddy, the nostyle arm at 50 lost it (+0.03 / +0.01, n.s.), and phase C
     (nostyle to 100, running since 04:45) gives the same-N comparison. Then phase D (CelebA to 100).
+- **2026-11-30 (29) Phase C done: dp-paper-nostyle at 100 seeds. The style-LoRA confound is confirmed on every task.**
+  - **Pizza:** nostyle = our DP **record for record (100/100 identical)**, as predicted (same prompts and weights):
+    the pipeline is deterministic, and dp-paper's pizza effects (RQ3 120 vs 75 it, p=6e-5; ResNet +0.093, Holm 0.038;
+    CLIP +0.061, Holm 0.0008) are entirely the style LoRA.
+  - **Teddy:** dp-paper's ResNet gain (+0.050 / +0.062, Holm 0.013 / 0.0008) shrinks to +0.026 / +0.018 without the
+    style LoRA (Holm 0.67 / 1). Seed validity drops from 93% to 60% (FP 91%, p=4e-7). Her style LoRA (with the concept
+    LoRA at 0.01) both adds diversity and protects validity; her prompts alone do neither.
+  - **CIFAR-10:** no effect with or without the style LoRA.
+  - **Pre-registered RQ6, dp-paper-nostyle at 100: 0/12 significant** (raw p >= 0.11).
+  - Section 1 now has the bottom line. Phase D (CelebA fp / dp / dp-paper to 100) started 16:36, ~30 h.
