@@ -296,3 +296,14 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   (Holm 0.0008). Since pizza dp-paper and our DP share every prompt (entry (25)), these are pure style-LoRA effects.
   Note: phase C will rerun pizza nostyle to 100, which is by construction identical to pizza DP at 100 (a second
   determinism check, ~5 GPU-h). Teddy to 100 running.
+- **2026-11-30 (28) Phase B done: CIFAR-10, pizza, teddy at the paper's 100 seeds.**
+  - **Teddy:** our DP loses seeds massively (validity 91 -> 57%, p=4e-8; descriptor furniture labelled instead of the
+    bear, issue 4); dp-paper does not (93%). RQ2 100% everywhere; RQ3 both DP arms slightly faster (46 -> 32 / 36 it,
+    p=0.053 / 0.097).
+  - **Pre-registered RQ6 test at 100 seeds (Holm over the 6 tests at 100 + CelebA's 2 at 50, per arm):**
+    - **Our DP: 0/12 significant.** Largest effect teddy low ResNet +0.034 (raw p=0.05, Holm 0.40).
+    - **dp-paper: primary ResNet now significant in 3/6** (pizza low +0.093, Holm 0.038; teddy low +0.050, Holm
+      0.013; teddy high +0.062, Holm 0.0008); CIFAR-10 nothing. CLIP: pizza low only.
+  - So the only arm with a robust diversity gain is the one with the style LoRA. For pizza it is proven to be the
+    LoRA (identical prompts, entry (25)); for teddy, the nostyle arm at 50 lost it (+0.03 / +0.01, n.s.), and phase C
+    (nostyle to 100, running since 04:45) gives the same-N comparison. Then phase D (CelebA to 100).
