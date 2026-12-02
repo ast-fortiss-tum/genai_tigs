@@ -1,4 +1,4 @@
-# DP-TIG reimplementation: current state (2026-11-27)
+# DP-TIG reimplementation: current state (2026-12-02)
 
 Reimplementation of the paper's extension ("Prompt Diversity for Diffusion-Based Test Input Generation"): DP-TIG
 (LLM target-descriptor prompts) vs FP-TIG (fixed prompt), same SD 1.5 + GA search, on CIFAR-10, ImageNet pizza,
@@ -106,7 +106,7 @@ CLIP: the only robust effect is pizza dp-paper, low level (0.50 -> 0.75, signifi
   unknown `celeb_sd_params`); not resolvable without that file.
 - No significant result at 30 seeds is in the paper's favour except pizza RQ3 with dp-paper.
 
-## 3b. Results at 50 seeds (CIFAR-10, pizza, teddy; CelebA still running)
+## 3b. Results at 50 seeds (CIFAR-10, pizza, teddy; superseded by section 3c)
 
 Same layout as section 3 (FP / DP / dp-paper; p: FP vs DP, FP vs dp-paper). Files:
 `runs/main/analysis/<task>_fp_vs_<arm>_n50_*.json`, per-arm clustering `runs/main/analysis/<task>_t3_separate_n50.json`.
@@ -160,6 +160,37 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   Clustered separately, dp-paper is *less* diverse than FP (0.73 vs 0.85). Teddy DP's joint advantage also
   reverses per-arm. See issue 8.
 
+## 3c. Final results at 100 seeds (the paper's N; all 4 tasks)
+
+Arms: FP, our DP, dp-paper (Maryam's prompts + style LoRA), nostyle (Maryam's prompts on FP's weights; CIFAR-10 /
+pizza / teddy only, CelebA dp-paper has no style LoRA). Full tables: [docs/auto_results.md](docs/auto_results.md).
+Pizza nostyle = our DP record for record (identical prompts, entry (29)).
+
+**RQ1-RQ3** (p vs FP)
+| Task | RQ1 validity % FP / DP / dp-paper / nostyle | RQ2 eff. low % | RQ3 iterations low |
+|---|---|---|---|
+| CIFAR-10 | 90 / 81 / 86 / 83 (p >= 0.11) | 94 / 91 / 91 / 90 | 69 / 61 / 54 / 58 (p >= 0.066) |
+| Pizza | 77 / 65 / 85 / 65 (p >= 0.086) | 94 / 97 / 96 / 97 | 75 / 71 / **120 (p=6e-5)** / 71 |
+| Teddy | 91 / **57 (p=4e-8)** / 93 / **60 (p=4e-7)** | 100 everywhere | 46 / 32 / 36 / 36 (p >= 0.053) |
+| CelebA | 98 / 98 / 97 / - | 59 / 63 / 65 / - | 112 / 117 / 116 / - |
+
+**RQ6, pre-registered test** (Eq. 6, ResNet-50 primary, permutation p, Holm per arm over 8 tests; entry (23)).
+diff = D_arm - D_FP, low / high level; **bold** = significant after Holm.
+| Task | Our DP | dp-paper | nostyle |
+|---|---|---|---|
+| CIFAR-10 | +0.009 / -0.003 | +0.003 / +0.003 | +0.010 / +0.001 |
+| Pizza | +0.001 / +0.003 | **+0.093** / +0.079 | +0.001 / +0.003 |
+| Teddy | +0.034 / +0.023 | **+0.050** / **+0.062** | +0.026 / +0.018 |
+| CelebA | +0.039 / +0.018 | -0.028 / +0.006 | - |
+| Significant (ResNet + CLIP) | **0/16** | 4/16 (+ CLIP pizza low) | **0/12** |
+
+**What this says**
+- RQ2 / RQ3: DP is as effective as FP (paper agrees). The only RQ3 effect is pizza dp-paper, caused by the style LoRA.
+- RQ1: prompt-only DP loses teddy seeds (furniture descriptors, issue 4); dp-paper keeps them only thanks to the
+  style LoRA (its concept LoRA is at 0.01).
+- RQ6: **no prompt-only DP variant is more diverse than FP on any task.** dp-paper's ImageNet diversity gain
+  disappears when its style LoRA is removed (issue 2). The paper's diversity claim is not supported.
+
 ## 4. Issues for the paper (co-authors)
 
 1. **Table-3 diversity test is not robust.** Same images, different KMeans seed: p from 0.01 to 0.97 and the
@@ -208,15 +239,14 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
 
 ## 5. Next
 
-1. **100 seeds** (running). 50 seeds done for CIFAR-10 / pizza / teddy (2026-11-27 08:50); CelebA at 50 expected
-   ~2026-11-28; all at 100 ~2026-12-01. Rerun `scripts/t3_separate.py` at 100 seeds next to the joint analysis.
-2. **RQ4 / RQ5 (human study):** Maryam's repo contains the original MTurk batches and answers
-   (`evaluation_results/mturk-evaluation/`), so these RQs can be reanalysed from existing data instead of a new study.
-   Not done yet.
+1. **Framing decision (Andrea):** replication / negative-result paper (effectiveness holds, diversity claim does
+   not; issues 1, 2, 5, 8, 9) vs. reframing with the style LoRA as the actual diversity mechanism.
+2. **Ask Maryam** for the script / spreadsheet behind Table 2's RQ4 / RQ5 columns and the missing MTurk answers
+   (CIFAR-10, teddy, pizza FP), issue 9.
 3. **Optional extension: modern generator.** Does FP vs DP hold with SD 3.5 Medium (or Flux-schnell)? Not a
    replacement: the replication must stay on SD 1.5 to be comparable. Needs no concept LoRAs (plain prompts), a new
    calibration of perturbation/guidance (different latent space and sampler), ~3-5x slower per image on the 4090.
-   Plan: teddy + pizza, 30 seeds, after the 100-seed run; ~2-4 days.
+   Plan: teddy + pizza, 30 seeds; ~2-4 days. GPU is free.
 
 ## 6. Reproduce / operate
 
@@ -227,8 +257,8 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   (resumes from `records.jsonl`).
 - One comparison: `python -m dptig.analyze --fp runs/main/<task>_fp --dp runs/main/<task>_<arm> --diversity --table3 --view {cifar10,imagenet,celeba} --kmeans-seeds 10 --device cpu`.
 - Summary table: `python -m dptig.summarize runs/main`.
-- Queue: `setsid nohup ./scripts/queue_weekend.sh >> runs/main/queue_weekend.out 2>&1 < /dev/null &` (resumes; restart the same
-  way if the machine goes down). Progress: `runs/main/status.log`. **Do not change configs or generation code while
+- Queue (finished 2026-12-02): `setsid nohup ./scripts/queue_weekend.sh >> runs/main/queue_weekend.out 2>&1 < /dev/null &`
+  (resumes; restart the same way if the machine goes down). Progress: `runs/main/status.log`. **Do not change configs or generation code while
   it runs**, or seeds 30-99 are not comparable with 0-29.
 - Maryam's code: https://github.com/deeptestai/genai_tigs_diversity (local clone `~/repos/maryam_src/`).
 
