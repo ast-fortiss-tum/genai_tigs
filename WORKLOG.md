@@ -12,15 +12,14 @@ entry at the end of this file and update the sections above it.
 
 - **Done:** all 4 tasks x 3 arms (FP, our DP, Maryam's DP) at **30 seeds**, analysed (section 3); CIFAR-10, pizza and
   teddy at **50 seeds**, analysed (section 3b).
-- **Running:** `scripts/queue_weekend.sh` (replaced `queue_100.sh` on 2026-11-27 16:45, entry 2026-11-27 (23) in
-  the log below): 0 CelebA analyses at 50 + pre-registered diversity test; A new arm `dp-paper-nostyle` to 50;
-  B CIFAR-10 / pizza / teddy to the paper's 100 seeds; C nostyle to 100; D CelebA to 100. Each phase regenerates,
-  commits and pushes [docs/auto_results.md](docs/auto_results.md) (machine-written tables).
+- **Done (2026-12-02 16:50):** `scripts/queue_weekend.sh` finished. All 4 tasks x FP / DP / dp-paper at the
+  paper's **100 seeds**, plus `dp-paper-nostyle` at 100 on CIFAR-10 / pizza / teddy; analyses in `runs/main/analysis/`,
+  tables in [docs/auto_results.md](docs/auto_results.md). No GPU job running.
 - **RQ4 / RQ5:** recomputed from the raw MTurk answers that exist (pizza DP, CelebA DP + FP), issue 9.
 
-- **Bottom line at 100 seeds (CIFAR-10, pizza, teddy; entries (24)-(29)):** DP matches FP on effectiveness (RQ2)
+- **Bottom line at 100 seeds (all 4 tasks; entries (24)-(30)):** DP matches FP on effectiveness (RQ2)
   and iterations (RQ3), but **no prompt-only DP arm is more diverse than FP** under the pre-registered RQ6 test (our
-  DP 0/12, dp-paper-nostyle 0/12 significant). Maryam's dp-paper is more diverse on ImageNet (ResNet 3/6 after Holm),
+  DP 0/16, dp-paper-nostyle 0/12 significant). Maryam's dp-paper is more diverse on ImageNet (ResNet 3/6 after Holm),
   and that effect, her pizza slowdown and her teddy seed validity all disappear when her style LoRA is removed
   (issue 2). Our DP / nostyle also lose teddy seeds (57-60% vs FP 91%, issue 4).
 
@@ -323,3 +322,13 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   - **CIFAR-10:** no effect with or without the style LoRA.
   - **Pre-registered RQ6, dp-paper-nostyle at 100: 0/12 significant** (raw p >= 0.11).
   - Section 1 now has the bottom line. Phase D (CelebA fp / dp / dp-paper to 100) started 16:36, ~30 h.
+- **2026-12-02 (30) Phase D done: CelebA at 100 seeds; queue_weekend finished (16:50).**
+  - CelebA: no difference in anything. Validity 98 / 98 / 97%; low-level effectiveness 59 / 63 / 65% (p=0.66 /
+    0.46); iterations 112 / 117 / 116 (p >= 0.79). Pre-registered RQ6: 0/8 significant (raw p >= 0.31); dp-paper,
+    which has no style LoRA on CelebA, is if anything slightly *less* diverse (ResNet low -0.028, CLIP -0.013 / -0.010).
+  - **Final tally, pre-registered RQ6 at 100 seeds:** our DP 0/16, dp-paper-nostyle 0/12, dp-paper 4/16 (ResNet
+    pizza low, teddy low / high; CLIP pizza low), all four on ImageNet where it uses the style LoRA, all shown to
+    vanish without it (entries (25), (29)). CelebA is a fourth task where dp-paper has no style LoRA and no effect.
+  - Open (section 5): ask Maryam for the Table-2 RQ4/RQ5 script and the missing MTurk answers (issue 9); decide the
+    framing (replication / negative result vs. style LoRA as the diversity mechanism). Optional SD 3.5 extension
+    still not started.
