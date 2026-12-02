@@ -10,7 +10,7 @@ from scipy import stats as st
 
 M = Path("runs/main")
 TASKS = ("cifar10", "imagenet_pizza", "imagenet_teddy", "celebahq")
-ARMS = ("fp", "dp", "dp-paper", "dp-paper-nostyle")
+ARMS = ("fp", "dp", "dp-paper", "dp-paper-nostyle", "fp-style")
 
 
 def recs(t, a):

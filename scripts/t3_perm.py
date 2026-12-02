@@ -8,7 +8,8 @@ Test: statistic T = mean over 10 KMeans seeds of (D_arm - D_fp) for one level. N
 the same permutation applied to all 10 clusterings; 5,000 permutations, two-sided. Holm per arm and feature space
 over all task x level tests. POST HOC: chosen on 2026-12-02 after the Table-3 means were seen (WORKLOG section 2).
 
-Usage (repo root, CPU): python scripts/t3_perm.py <N> <out.json>"""
+Usage (repo root, CPU): python scripts/t3_perm.py <N> <out.json> [ref_arm] [arm1,arm2] [task1,task2]
+(defaults: ref fp, arms dp,dp-paper,dp-paper-nostyle, all 4 tasks; "fp"/"arm" below = ref / compared arm)"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -17,9 +18,13 @@ from sklearn.cluster import KMeans
 from dptig.metrics import ClipExtractor, ResNetExtractor, K_LIST, load_images, paper_view
 
 N, out = int(sys.argv[1]), sys.argv[2]
+REF = sys.argv[3] if len(sys.argv) > 3 else "fp"
 M = Path("runs/main")
 TASKS = {"cifar10": "cifar10", "imagenet_pizza": "imagenet", "imagenet_teddy": "imagenet", "celebahq": "celeba"}
-ARMS, LEVELS, SEEDS, NPERM = ("dp", "dp-paper", "dp-paper-nostyle"), ("low", "high"), range(10), 5000
+ARMS = tuple(sys.argv[4].split(",")) if len(sys.argv) > 4 else ("dp", "dp-paper", "dp-paper-nostyle")
+if len(sys.argv) > 5:
+    TASKS = {t: TASKS[t] for t in sys.argv[5].split(",")}
+LEVELS, SEEDS, NPERM = ("low", "high"), range(10), 5000
 
 
 def recs(t, a):
@@ -58,7 +63,7 @@ results, rng = [], np.random.default_rng(0)
 for t, view in TASKS.items():
     cache = {}
     for a in ARMS:
-        n = min(N, len(recs(t, "fp")), len(recs(t, a)))
+        n = min(N, len(recs(t, REF)), len(recs(t, a)))
         if n < N:
             continue
         for en, ext, l2 in exts:
@@ -69,7 +74,7 @@ for t, view in TASKS.items():
                     cache[key] = z / (np.linalg.norm(z, axis=1, keepdims=True) + 1e-9) if l2 else z
                 return cache[key]
             groups = [("fp", "low"), ("fp", "high"), ("arm", "low"), ("arm", "high")]
-            Z = [feats("fp" if g == "fp" else a, lv) for g, lv in groups]
+            Z = [feats(REF if g == "fp" else a, lv) for g, lv in groups]
             gid = np.concatenate([np.full(len(z), i) for i, z in enumerate(Z)])
             z = np.vstack(Z)
             lab = np.stack([np.stack([KMeans(n_clusters=k, n_init=10, random_state=s).fit(z).labels_ for k in K_LIST])
@@ -86,7 +91,7 @@ for t, view in TASKS.items():
                     m = np.zeros(len(pool), bool); m[rng.choice(len(pool), na, replace=False)] = True
                     null[k] = np.mean(D(sub, m) - D(sub, ~m))
                 p = float((1 + np.sum(np.abs(null) >= abs(obs) - 1e-12)) / (NPERM + 1))
-                results.append(dict(task=t, arm=a, level=lv, feature=en, n_seeds=n, n_fp=len(i_fp), n_arm=na,
+                results.append(dict(task=t, ref=REF, arm=a, level=lv, feature=en, n_seeds=n, n_fp=len(i_fp), n_arm=na,
                                     D_fp=float(d_fp.mean()), D_arm=float(d_arm.mean()), diff=obs,
                                     arm_higher_seeds=int((d_arm > d_fp).sum()), p=p))
                 print(f"{t:15s} {a:17s} {lv:4s} {en:8s} FP {d_fp.mean():.3f} arm {d_arm.mean():.3f} "
@@ -96,4 +101,4 @@ for a in ARMS:
         R = [r for r in results if r["arm"] == a and r["feature"] == en]
         for r, ph in zip(R, holm([r["p"] for r in R])):
             r["p_holm"] = ph
-json.dump(dict(N=N, method=__doc__, results=results), open(out, "w"), indent=1)
+json.dump(dict(N=N, ref=REF, method=__doc__, results=results), open(out, "w"), indent=1)
