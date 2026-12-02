@@ -889,3 +889,12 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
   - Open (section 5): ask Maryam for the Table-2 RQ4/RQ5 script and the missing MTurk answers (issue 9); decide the
     framing (replication / negative result vs. style LoRA as the diversity mechanism). Optional SD 3.5 extension
     still not started.
+
+## 2026-12-02: RQ6 primary metric corrected (moved here from the review WORKLOG discussion)
+- The Eq. 6 test of entry (23) had been made primary against the 2026-11-24 decision to use Maryam's Table-3 cluster
+  metric. Corrected: Table-3 joint cluster coverage is primary, tested with a permutation over image labels on fixed
+  clusterings, averaged over 10 KMeans seeds, Holm (`scripts/t3_perm.py`, post hoc). Result at 100 seeds: 0
+  significant after Holm in every arm; pizza dp-paper +0.29 (raw p 0.014, Holm 0.11), gone without the style LoRA.
+- The per-arm clustering check of 2026-11-27 (`scripts/t3_separate.py`, issue 8 "joint-clustering artefact") was
+  wrong as a coverage measure: KMeans fit on one arm's images makes coverage 1 by construction. Issue 8 is withdrawn;
+  the joint metric is sound, only its statistics (paired t over K, single KMeans seed) are fragile.

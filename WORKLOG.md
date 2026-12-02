@@ -10,10 +10,10 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 ## 1. Bottom line
 
 - **Effectiveness (RQ2) and efficiency (RQ3) reproduce:** DP is as effective as FP; our FP reproduces Table 2.
-- **The diversity claim (RQ6) does not:** no prompt-only DP variant (ours or Maryam's prompts) is more diverse than
-  FP under a pre-registered Eq. 6 test (0/16 and 0/12 significant). With the paper's own Table-3 metric (coverage of
-  clusters of all inputs) the only strong gain is pizza with the style LoRA; prompt-only DP shows at most a weak,
-  mostly non-significant tendency on teddy (and CIFAR-10 CLIP).
+- **The diversity claim (RQ6) does not:** with the paper's Table-3 metric (coverage of clusters fit on all inputs)
+  and a permutation test over images, **no DP arm is significantly more diverse than FP after Holm correction**
+  (0/16, 0/16, 0/12). The only sizeable effect is pizza with Maryam's style LoRA (coverage 0.41 -> 0.70, raw p =
+  0.014, Holm 0.11), and it disappears without the style LoRA. Prompt-only DP: differences <= 0.04, all p >= 0.34.
 - **The diversity seen in the original DP runs comes from a style LoRA** that Maryam's DP scripts merge and FP does
   not use (not mentioned in the paper). Removing it removes every DP effect: diversity, the pizza slowdown, and the
   higher teddy seed validity (finding 1).
@@ -39,13 +39,16 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
   classifier (agrees with hers on our seeds), our GA (hers needs a `celeb_sd_params` file not in her repo).
 
 **Statistics.** RQ1 / RQ2 Fisher exact; RQ3 Mann-Whitney U on iterations of searches that found a failure.
-**RQ6 (pre-registered, committed in `7afda75` before any result it produced was read):** Eq. 6 (mean pairwise cosine
-distance) on ResNet-50 features of the classifier input, failure images of valid seeds, per level, each arm vs FP;
-two-sided permutation test (10k) + 95% bootstrap CI over images; Holm per arm over all task x level tests. CLIP is
-secondary. `scripts/div_perm.py`.
-**RQ6, paper's metric (Table 3):** KMeans (K = 2..12) on the union of FP and the arm's failure images; per arm,
-cluster coverage x normalised entropy; paired t over the 6 K values, as in Maryam's `compute_diversity_*.py`.
-Repeated with 10 KMeans seeds because the result depends on the seed (finding 2). `python -m dptig.analyze --table3`.
+**RQ6 primary: the paper's Table-3 metric** (Maryam's `compute_diversity_*.py`; chosen as the RQ6 metric on
+2026-11-24): KMeans (K = 2, 4, ..., 12, n_init 10) on the union of FP-low, FP-high, arm-low, arm-high failure-image
+features (ResNet-50 V2; CLIP secondary; classifier-input view); per group D = mean over K of coverage x normalised
+entropy. Test (`scripts/t3_perm.py`): T = mean over 10 KMeans seeds of D_arm - D_FP per level; the clusterings are
+fixed and the FP / arm labels of that level are permuted (5,000x, same permutation for all 10 clusterings);
+two-sided; Holm per arm and feature space over the task x level tests. The paper's paired t over the 6 K values is
+not used (finding 2). **This test is post hoc:** chosen on 2026-12-02 after the Table-3 means had been seen.
+**RQ6 secondary: Eq. 6** as written in the paper (mean pairwise cosine distance), same images, permutation test +
+bootstrap CI, Holm (`scripts/div_perm.py`). It was fixed in advance (commit `7afda75`, 2026-11-27) but made primary
+against the 2026-11-24 metric decision; it is now reported as secondary.
 
 ## 3. Results at 100 seeds
 
@@ -60,27 +63,32 @@ Repeated with 10 KMeans seeds because the result depends on the seed (finding 2)
 **RQ2 effectiveness:** no difference anywhere (high level 100%; low level CIFAR-10 94 / 91 / 91 / 90%, pizza
 94-97%, teddy 100%, CelebA 59 / 63 / 65%; all p >= 0.39), in line with the paper.
 
-**RQ6 diversity, pre-registered test.** diff = D_arm - D_FP (ResNet-50), low / high level; bold = significant
-after Holm.
+**RQ6 primary, Table-3 metric (joint clustering).** D_FP -> D_arm (mean over 10 KMeans seeds, ResNet-50), low /
+high level; permutation p (Holm in brackets). Arm higher than FP in how many of the 10 KMeans seeds: see
+`runs/main/analysis/t3perm_n100.json`.
+| Task | Our DP | dp-paper | dp-paper-nostyle |
+|---|---|---|---|
+| CIFAR-10 | 0.97 -> 0.96, p=0.93 / 0.97 -> 0.95, p=0.34 | 0.97 -> 0.96, p=0.36 / 0.97 -> 0.97, p=0.63 | 0.97 -> 0.97, p=0.73 / 0.97 -> 0.97, p=0.87 |
+| Pizza | 0.75 -> 0.74, p=0.88 / 0.91 -> 0.89, p=0.65 | **0.41 -> 0.70, p=0.014 (0.11)** / **0.57 -> 0.76, p=0.021 (0.15)** | = our DP |
+| Teddy | 0.88 -> 0.91, p=0.54 / 0.89 -> 0.93, p=0.40 | 0.89 -> 0.83, p=0.12 / 0.90 -> 0.89, p=0.72 | 0.91 -> 0.94, p=0.43 / 0.92 -> 0.94, p=0.56 |
+| CelebA | 0.90 -> 0.94, p=0.46 / 0.92 -> 0.93, p=0.70 | 0.92 -> 0.89, p=0.67 / 0.94 -> 0.94, p=0.97 | - |
+| Significant after Holm (ResNet + CLIP) | 0 / 16 | 0 / 16 | 0 / 12 |
+
+CLIP gives the same picture (pizza dp-paper low 0.57 -> 0.82, p=0.016, Holm 0.13; everything else p >= 0.055).
+Pizza dp-paper is higher than FP in 10/10 KMeans seeds and the effect is large (+0.29), but coverage over 70-85
+images per group is noisy, so with a test over images it does not survive correction.
+
+**RQ6 secondary, Eq. 6.** diff = D_arm - D_FP (ResNet-50), low / high; bold = significant after Holm.
 | Task | Our DP | dp-paper | dp-paper-nostyle |
 |---|---|---|---|
 | CIFAR-10 | +0.009 / -0.003 | +0.003 / +0.003 | +0.010 / +0.001 |
 | Pizza | +0.001 / +0.003 | **+0.093** / +0.079 | +0.001 / +0.003 |
 | Teddy | +0.034 / +0.023 | **+0.050** / **+0.062** | +0.026 / +0.018 |
 | CelebA | +0.039 / +0.018 | -0.028 / +0.006 | - |
-| Significant (ResNet + CLIP) | **0 / 16** | 4 / 16 (3 ResNet + CLIP pizza low) | **0 / 12** |
+| Significant (ResNet + CLIP) | 0 / 16 | 4 / 16 (3 ResNet + CLIP pizza low) | 0 / 12 |
 
-**RQ6, paper's Table-3 metric (joint clustering).** Mean D over 10 KMeans seeds, FP -> arm, ResNet-50, low / high;
-in brackets: seeds where the arm is significantly higher (+) or lower (-).
-| Task | Our DP | dp-paper | dp-paper-nostyle |
-|---|---|---|---|
-| CIFAR-10 | 0.97 -> 0.96 [0+ 0-] / 0.97 -> 0.95 [0+ 0-] | 0.97 -> 0.96 [0+ 0-] / 0.97 -> 0.97 [1+ 0-] | 0.97 -> 0.97 [0+ 0-] / 0.97 -> 0.97 [0+ 0-] |
-| Pizza | 0.75 -> 0.74 [0+ 2-] / 0.91 -> 0.89 [0+ 0-] | **0.41 -> 0.70 [10+]** / **0.57 -> 0.76 [10+]** | = our DP |
-| Teddy | 0.88 -> 0.91 [0+ 0-] / 0.89 -> 0.93 [2+ 0-] | 0.89 -> 0.83 [0+ 4-] / 0.90 -> 0.89 [0+ 0-] | 0.91 -> 0.94 [4+ 0-] / 0.92 -> 0.94 [0+ 0-] |
-| CelebA | 0.90 -> 0.94 [3+ 0-] / 0.92 -> 0.93 [0+ 0-] | 0.92 -> 0.89 [0+ 4-] / 0.94 -> 0.94 [0+ 0-] | - |
-
-CLIP: same picture; pizza dp-paper 10+ / 7+, prompt-only arms slightly higher on CIFAR-10 low (4/10 seeds
-significant) and lower on pizza / CelebA. Per-seed numbers: `runs/main/analysis/<task>_fp_vs_<arm>_n100_*.json`.
+The two metrics agree that prompt-only DP is not more diverse and that the only effects are in dp-paper on ImageNet;
+they disagree on teddy dp-paper (Eq. 6 higher, coverage lower).
 
 Pizza `dp-paper-nostyle` equals our `dp` record for record (100/100): the prompts are identical (finding 1), and the
 pipeline is deterministic.
@@ -92,17 +100,19 @@ pipeline is deterministic.
    co-authors' answer of 2026-11-13) says there is no style LoRA. The `dp-paper-nostyle` arm isolates it:
    - Pizza: her prompts are word-for-word ours ("A photo of a pizza on a plate"), so the style LoRA is the *only*
      difference between her DP and ours. All her pizza effects vanish without it: RQ3 120 -> 71 it; Table-3
-     coverage (ResNet low) FP 0.41 -> 0.70, 10/10 seeds significant, becomes 0.75 -> 0.74; Eq. 6 +0.093 -> +0.001;
+     coverage (ResNet low) FP 0.41 -> 0.70 (p=0.014) becomes 0.75 -> 0.74 (p=0.88); Eq. 6 +0.093 -> +0.001;
      validity 85 -> 65%.
-   - Teddy: RQ6 +0.050 / +0.062 (Holm 0.013 / 0.0008) -> +0.026 / +0.018 (Holm 0.67 / 1); validity 93 -> 60%.
+   - Teddy: Eq. 6 +0.050 / +0.062 (Holm 0.013 / 0.0008) -> +0.026 / +0.018 (Holm 0.67 / 1); validity 93 -> 60%.
+     (Coverage shows no dp-paper gain on teddy to begin with.)
    - CIFAR-10 (weak style LoRA) and CelebA (none): no effect in any arm.
 2. **Table 3's statistics are fragile (the metric itself is sound).** Coverage of clusters fit on all techniques'
    inputs is a standard design and the right one for comparing coverage (clustering each arm on its own makes
    coverage 1 by construction; an earlier per-arm check in the history is therefore not used). Two problems remain:
    (a) the result depends on the KMeans seed (same images: p from 0.01 to 0.97, direction flips on CIFAR-10), so
    one seed is not enough; (b) the t-test pairs the 6 K values computed on the same images, which are not independent,
-   so p is overstated. Recommendation: report over several KMeans seeds, or test with a permutation / bootstrap over
-   images. Note also that the metric and Eq. 6 can disagree (teddy dp-paper: Eq. 6 higher, coverage lower).
+   so p is overstated. With a permutation test over images (section 3), pizza dp-paper goes from "significant for
+   10/10 KMeans seeds" (paired t over K) to p=0.014 (Holm 0.11). Recommendation: average over several KMeans seeds
+   and test over images (permutation / bootstrap). Note also that the metric and Eq. 6 can disagree (teddy dp-paper: Eq. 6 higher, coverage lower).
 3. **RQ4 / RQ5 (Table 2, columns 6-7) only partly reproduce** from the raw MTurk answers (`scripts/mturk_reanalysis.py`,
    the paper's procedure: 2 assessors, agreement, disagreements excluded).
    - Raw answers exist only for pizza DP (75 low / 85 high images, exactly Table 2's counts) and CelebA DP + FP.
@@ -142,7 +152,8 @@ pipeline is deterministic.
 | What | Where |
 |---|---|
 | Result tables (all arms, RQ1-RQ3, RQ6 with CIs and Holm) | [docs/auto_results.md](docs/auto_results.md), generated by `scripts/auto_summary.py` |
-| Pre-registered RQ6 test | `scripts/div_perm.py`; outputs `runs/main/analysis/<task>_divperm_n100.json` |
+| RQ6 primary (Table-3 metric + permutation test) | `scripts/t3_perm.py 100 <out>`; output `runs/main/analysis/t3perm_n100.json` (~35 CPU-min) |
+| RQ6 secondary (Eq. 6, fixed in advance) | `scripts/div_perm.py`; outputs `runs/main/analysis/<task>_divperm_n100.json` |
 | Per-arm vs joint Table-3 clustering | `scripts/t3_separate.py`; `python -m dptig.analyze --table3` |
 | MTurk reanalysis | `python scripts/mturk_reanalysis.py` (reads Maryam's `evaluation_results/mturk-evaluation/`) |
 | No-style configs | `configs/<task>_nostyle.yaml` (only the two style-LoRA lines removed) |

@@ -1,11 +1,9 @@
-# Auto-generated results (2026-12-02 16:49)
+# Auto-generated results (2026-12-02 17:38)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-11-30 16:33:05 imagenet_teddy dp-paper-nostyle exit 0 (have 100/100)
-2026-11-30 16:34:22 analysis imagenet_teddy fp vs dp-paper-nostyle written
 2026-11-30 16:35:51 t3_separate imagenet_teddy n100 written
 2026-11-30 16:36:38 div_perm imagenet_teddy n100 written
 2026-11-30 16:36:42 phase C pushed
@@ -19,6 +17,8 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-02 16:47:25 analysis celebahq fp vs dp-paper written
 2026-12-02 16:49:17 t3_separate celebahq n100 written
 2026-12-02 16:49:53 div_perm celebahq n100 written
+2026-12-02 16:49:58 phase D pushed
+2026-12-02 16:49:58 QUEUE_WEEKEND DONE
 ```
 
 ## Seeds per arm
@@ -48,9 +48,60 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | celebahq | dp | 100 | 98 / 98 (1) | 59 / 63 (0.66) | 112 / 117 (0.79) | 30 / 29 (0.83) |
 | celebahq | dp-paper | 100 | 98 / 97 (1) | 59 / 65 (0.46) | 112 / 116 (0.83) | 30 / 27 (0.54) |
 
-## RQ6 diversity, pre-registered test (WORKLOG (23))
+## RQ6 primary: Table-3 metric (joint cluster coverage), permutation test (scripts/t3_perm.py)
 
-Eq. 6 on the classifier input, failure images; diff = D_arm - D_FP; permutation p (10k), 95% bootstrap CI, Holm per arm and feature space over the task x level tests listed. **Primary = ResNet-50.**
+D = mean over 10 KMeans seeds of coverage x normalised entropy; diff = D_arm - D_FP; permutation p over image labels; Holm per arm and feature. Post hoc (WORKLOG section 2).
+
+| Arm | Feature | Task | Level | D FP | D arm | diff | arm higher (of 10 seeds) | p | p Holm |
+|---|---|---|---|---|---|---|---|---|---|
+| dp | resnet50 | cifar10 | low | 0.966 | 0.964 | -0.002 | 3 | 0.927 | 1 |
+| dp | resnet50 | cifar10 | high | 0.967 | 0.952 | -0.015 | 0 | 0.344 | 1 |
+| dp | clip | cifar10 | low | 0.963 | 0.977 | +0.014 | 10 | 0.464 | 1 |
+| dp | clip | cifar10 | high | 0.968 | 0.972 | +0.003 | 8 | 0.819 | 1 |
+| dp-paper | resnet50 | cifar10 | low | 0.972 | 0.961 | -0.011 | 3 | 0.363 | 1 |
+| dp-paper | resnet50 | cifar10 | high | 0.973 | 0.969 | -0.004 | 5 | 0.634 | 1 |
+| dp-paper | clip | cifar10 | low | 0.954 | 0.970 | +0.016 | 10 | 0.345 | 1 |
+| dp-paper | clip | cifar10 | high | 0.949 | 0.981 | +0.032 | 10 | 0.0548 | 0.384 |
+| dp-paper-nostyle | resnet50 | cifar10 | low | 0.970 | 0.975 | +0.005 | 10 | 0.73 | 1 |
+| dp-paper-nostyle | resnet50 | cifar10 | high | 0.969 | 0.967 | -0.002 | 4 | 0.875 | 1 |
+| dp-paper-nostyle | clip | cifar10 | low | 0.965 | 0.976 | +0.011 | 10 | 0.54 | 1 |
+| dp-paper-nostyle | clip | cifar10 | high | 0.969 | 0.974 | +0.005 | 9 | 0.746 | 1 |
+| dp | resnet50 | imagenet_pizza | low | 0.749 | 0.742 | -0.007 | 4 | 0.883 | 1 |
+| dp | resnet50 | imagenet_pizza | high | 0.913 | 0.895 | -0.018 | 1 | 0.653 | 1 |
+| dp | clip | imagenet_pizza | low | 0.798 | 0.783 | -0.015 | 0 | 0.515 | 1 |
+| dp | clip | imagenet_pizza | high | 0.950 | 0.928 | -0.023 | 0 | 0.37 | 1 |
+| dp-paper | resnet50 | imagenet_pizza | low | 0.408 | 0.702 | +0.294 | 10 | 0.014 | 0.112 |
+| dp-paper | resnet50 | imagenet_pizza | high | 0.570 | 0.758 | +0.188 | 10 | 0.0208 | 0.146 |
+| dp-paper | clip | imagenet_pizza | low | 0.572 | 0.822 | +0.250 | 10 | 0.016 | 0.128 |
+| dp-paper | clip | imagenet_pizza | high | 0.777 | 0.831 | +0.053 | 10 | 0.255 | 1 |
+| dp-paper-nostyle | resnet50 | imagenet_pizza | low | 0.749 | 0.742 | -0.007 | 4 | 0.876 | 1 |
+| dp-paper-nostyle | resnet50 | imagenet_pizza | high | 0.913 | 0.895 | -0.018 | 1 | 0.664 | 1 |
+| dp-paper-nostyle | clip | imagenet_pizza | low | 0.798 | 0.783 | -0.015 | 0 | 0.511 | 1 |
+| dp-paper-nostyle | clip | imagenet_pizza | high | 0.950 | 0.928 | -0.023 | 0 | 0.361 | 1 |
+| dp | resnet50 | imagenet_teddy | low | 0.882 | 0.911 | +0.029 | 9 | 0.536 | 1 |
+| dp | resnet50 | imagenet_teddy | high | 0.893 | 0.932 | +0.039 | 9 | 0.397 | 1 |
+| dp | clip | imagenet_teddy | low | 0.895 | 0.922 | +0.027 | 10 | 0.489 | 1 |
+| dp | clip | imagenet_teddy | high | 0.920 | 0.912 | -0.008 | 4 | 0.766 | 1 |
+| dp-paper | resnet50 | imagenet_teddy | low | 0.892 | 0.833 | -0.059 | 1 | 0.117 | 0.701 |
+| dp-paper | resnet50 | imagenet_teddy | high | 0.901 | 0.890 | -0.011 | 4 | 0.718 | 1 |
+| dp-paper | clip | imagenet_teddy | low | 0.889 | 0.847 | -0.042 | 0 | 0.284 | 1 |
+| dp-paper | clip | imagenet_teddy | high | 0.906 | 0.899 | -0.006 | 3 | 0.811 | 1 |
+| dp-paper-nostyle | resnet50 | imagenet_teddy | low | 0.911 | 0.942 | +0.031 | 9 | 0.428 | 1 |
+| dp-paper-nostyle | resnet50 | imagenet_teddy | high | 0.919 | 0.941 | +0.022 | 9 | 0.564 | 1 |
+| dp-paper-nostyle | clip | imagenet_teddy | low | 0.892 | 0.927 | +0.034 | 10 | 0.334 | 1 |
+| dp-paper-nostyle | clip | imagenet_teddy | high | 0.927 | 0.929 | +0.001 | 4 | 0.97 | 1 |
+| dp | resnet50 | celebahq | low | 0.899 | 0.937 | +0.038 | 10 | 0.461 | 1 |
+| dp | resnet50 | celebahq | high | 0.920 | 0.930 | +0.010 | 8 | 0.705 | 1 |
+| dp | clip | celebahq | low | 0.967 | 0.950 | -0.017 | 0 | 0.374 | 1 |
+| dp | clip | celebahq | high | 0.972 | 0.966 | -0.006 | 0 | 0.558 | 1 |
+| dp-paper | resnet50 | celebahq | low | 0.917 | 0.894 | -0.023 | 0 | 0.667 | 1 |
+| dp-paper | resnet50 | celebahq | high | 0.936 | 0.937 | +0.001 | 5 | 0.968 | 1 |
+| dp-paper | clip | celebahq | low | 0.962 | 0.946 | -0.017 | 1 | 0.454 | 1 |
+| dp-paper | clip | celebahq | high | 0.965 | 0.957 | -0.008 | 0 | 0.541 | 1 |
+
+## RQ6 secondary: Eq. 6 (fixed in advance 2026-11-27, scripts/div_perm.py)
+
+Eq. 6 on the classifier input, failure images; diff = D_arm - D_FP; permutation p (10k), 95% bootstrap CI, Holm per arm and feature space over the task x level tests listed. ResNet-50 first, CLIP second.
 
 | Arm | Feature | Task | Level | n seeds | D FP | D arm | diff [95% CI] | p | p Holm |
 |---|---|---|---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 """Machine-written results snapshot for docs/auto_results.md (tracked; runs/ is gitignored). Called by
 scripts/queue_weekend.sh after each phase. RQ1-RQ3 are computed directly from records.jsonl (paired: first n seeds
-common to FP and the arm); RQ6 = the pre-registered permutation test (scripts/div_perm.py, WORKLOG (23)), Holm-corrected
+common to FP and the arm); RQ6 = Table-3 metric with permutation test (scripts/t3_perm.py, primary) and Eq. 6 (scripts/div_perm.py, secondary), Holm-corrected
 per arm over all task x level tests present. Usage: python scripts/auto_summary.py > docs/auto_results.md"""
 import glob, json, sys
 from datetime import datetime
@@ -64,9 +64,21 @@ for t in TASKS:
                 row.append(f"{np.mean(i_f):.0f} / {np.mean(i_a):.0f} ({p:.2g})" if i_f and i_a else "-")
         print("| " + " | ".join(row) + " |")
 
-print("\n## RQ6 diversity, pre-registered test (WORKLOG (23))\n")
+print("\n## RQ6 primary: Table-3 metric (joint cluster coverage), permutation test (scripts/t3_perm.py)\n")
+_t3 = sorted(glob.glob(str(M / "analysis" / "t3perm_n*.json")))
+if _t3:
+    print("D = mean over 10 KMeans seeds of coverage x normalised entropy; diff = D_arm - D_FP; permutation p over "
+          "image labels; Holm per arm and feature. Post hoc (WORKLOG section 2).\n")
+    print("| Arm | Feature | Task | Level | D FP | D arm | diff | arm higher (of 10 seeds) | p | p Holm |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for r in json.load(open(_t3[-1]))["results"]:
+        print(f"| {r['arm']} | {r['feature']} | {r['task']} | {r['level']} | {r['D_fp']:.3f} | {r['D_arm']:.3f} | "
+              f"{r['diff']:+.3f} | {r['arm_higher_seeds']} | {r['p']:.3g} | {r['p_holm']:.3g}{' **' if r['p_holm'] < .05 else ''} |")
+else:
+    print("(not computed yet)")
+print("\n## RQ6 secondary: Eq. 6 (fixed in advance 2026-11-27, scripts/div_perm.py)\n")
 print("Eq. 6 on the classifier input, failure images; diff = D_arm - D_FP; permutation p (10k), 95% bootstrap CI, "
-      "Holm per arm and feature space over the task x level tests listed. **Primary = ResNet-50.**\n")
+      "Holm per arm and feature space over the task x level tests listed. ResNet-50 first, CLIP second.\n")
 rows = []
 for t in TASKS:
     fs = sorted(glob.glob(str(M / "analysis" / f"{t}_divperm_n*.json")), key=lambda s: int(s.split("_n")[-1].split(".")[0]))
