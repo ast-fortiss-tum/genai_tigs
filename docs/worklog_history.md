@@ -676,3 +676,216 @@ Unverified so far: anything running Stable Diffusion end-to-end on GPU; real Lla
 - Phase 4: metrics/stats/CLI done; MTurk assets and analysis remain.
 
 Not in the repo: the paper PDF (`docs/`, unpublished preprint).
+
+
+---
+
+# Moved from WORKLOG.md on 2026-12-02 (WORKLOG rewritten as a summary for review)
+
+## (from WORKLOG) 3. Results at 30 seeds
+
+Paper values: Table 2 (DP vs FP, 100 seeds). Ours: FP / DP / dp-paper. Iterations = mean over failing searches.
+p-values: FP vs DP, FP vs dp-paper.
+
+**RQ1 seed validity (% of seeds the classifier labels correctly)**
+| Task | Paper DP / FP | Ours FP / DP / dp-paper | p |
+|---|---|---|---|
+| CIFAR-10 | 84 / 87 | 93 / 83 / 83 | 0.42 / 0.42 |
+| Pizza | 85 / 73 | 77 / 60 / 83 | 0.27 / 0.75 |
+| Teddy | 92 / 87 | 93 / **50** / 97 | **0.0004** / 1.0 |
+| CelebA | 93 / 94 | 100 / 100 / 100 | 1 / 1 |
+
+**RQ2 effectiveness (% of valid seeds with a failure), low level** (high level: 100% everywhere, CelebA paper 96 / 91)
+| Task | Paper DP / FP | Ours FP / DP / dp-paper | p |
+|---|---|---|---|
+| CIFAR-10 | 92.9 / 89.7 | 89 / 88 / 84 | n.s. |
+| Pizza | 88.2 / 97.3 | 100 / 100 / 100 | 1 |
+| Teddy | 98.9 / 98.9 | 100 / 100 / 100 | 1 |
+| CelebA | 18.3 / 24.7 | 57 / 67 / 67 | 0.60 |
+
+**RQ3 iterations to first failure, low level** (high level: same directions, all n.s. except pizza dp-paper p=0.05)
+| Task | Paper DP / FP | Ours FP / DP / dp-paper | p (d) |
+|---|---|---|---|
+| CIFAR-10 | 74.7 / 85.6 | 77.9 / 68.5 / 65.2 | 0.50 / 0.53 |
+| Pizza | 123.3 / 83.6 | 66.1 / 56.9 / **121.1** | 0.83 / **0.009 (d=0.80)** |
+| Teddy | 40.8 / 48.5 | 56.3 / 45.2 / 48.6 | 0.50 / 0.29 |
+| CelebA | 8.8 / 18.2 | 125.6 / 127.2 / 140.8 | 0.94 / 0.60 |
+
+**RQ6 diversity, Table-3 metric, ResNet-50, overall (low + high).** D at KMeans seed 0 (FP -> DP), then "DP > FP in
+a/10 KMeans seeds, significant in b/10"
+| Task | FP vs DP | FP vs dp-paper |
+|---|---|---|
+| CIFAR-10 | 0.93 -> 0.92, 1/10, 0/10 (high: 0.93 -> 0.82, 0/10) | 0.96 -> 0.97, 3/10, 0/10 |
+| Pizza | 0.68 -> 0.73, 7/10, 1/10 | 0.60 -> 0.53, 6/10, 1/10 |
+| Teddy | **0.72 -> 0.91, 9/10, 3/10** (low: 10/10, sig 5/10) | 0.88 -> 0.88, 8/10, 0/10 |
+| CelebA | 0.92 -> 0.93, 9/10, 2/10 (low: 10/10, sig 5/10) | 0.93 -> 0.91, 0/10, 1/10 |
+
+CLIP: the only robust effect is pizza dp-paper, low level (0.50 -> 0.75, significant in 10/10). Analysis files:
+`runs/main/analysis/<task>_fp_vs_<arm>_n30_*.json` (newest per pair).
+
+**What this says**
+- **FP reproduces Table 2** on CIFAR-10, pizza and teddy (e.g. CIFAR-10 low 89% / 78 it vs 89.66% / 85.63). The
+  baseline is sound; differences come from DP.
+- **Neither DP setup reproduces "DP is as valid and more diverse".** Our DP is more diverse on teddy (and slightly
+  on CelebA low) but loses seeds, significantly on teddy. Maryam's DP keeps its seeds but behaves like FP; it
+  reproduces the paper's one large RQ3 effect (pizza, DP much slower: 121 vs 66 it; paper 123 vs 84).
+- **RQ2 agrees** with the paper on CIFAR-10 / pizza / teddy (~100% everywhere).
+- **CelebA does not match the paper's FP numbers**: we find failures far more often at the low level (57-67% vs
+  18-25%) but need ~7x more iterations (126 vs 18). Most likely the GA differences above (clamping, step policy,
+  unknown `celeb_sd_params`); not resolvable without that file.
+- No significant result at 30 seeds is in the paper's favour except pizza RQ3 with dp-paper.
+
+## (from WORKLOG) 3b. Results at 50 seeds (CIFAR-10, pizza, teddy; superseded by section 3c)
+
+Same layout as section 3 (FP / DP / dp-paper; p: FP vs DP, FP vs dp-paper). Files:
+`runs/main/analysis/<task>_fp_vs_<arm>_n50_*.json`, per-arm clustering `runs/main/analysis/<task>_t3_separate_n50.json`.
+
+**RQ1 seed validity (%)**
+| Task | Ours FP / DP / dp-paper | p |
+|---|---|---|
+| CIFAR-10 | 94 / 86 / 90 | 0.32 / 0.72 |
+| Pizza | 78 / 58 / 86 | 0.053 / 0.44 |
+| Teddy | 90 / **54** / 94 | **0.0001** / 0.72 |
+
+**RQ2 effectiveness, low level (%)** (high level: 100% everywhere)
+| Task | Ours FP / DP / dp-paper | p |
+|---|---|---|
+| CIFAR-10 | 91 / 88 / 87 | 0.73 / 0.52 |
+| Pizza | 97 / 100 / 95 | 1 / 1 |
+| Teddy | 100 / 100 / 100 | 1 / 1 |
+
+**RQ3 iterations to first failure, low level**
+| Task | Ours FP / DP / dp-paper | p (d) |
+|---|---|---|
+| CIFAR-10 | 72 / 63 / 60 | 0.36 / 0.25 |
+| Pizza | 74 / 73 / **121** | 0.89 / **0.006 (d=0.70)** |
+| Teddy | 54 / 34 / 38 | 0.09 (d=-0.45) / 0.055 (d=-0.33) |
+
+High level: teddy DP and dp-paper are significantly *faster* than FP (p=0.047, d=-0.58; p=0.017, d=-0.29), the
+opposite of the paper's direction; pizza dp-paper slower (p=0.07).
+
+**RQ6 diversity, Table-3 metric, ResNet-50, overall.** Mean D over 10 KMeans seeds (FP -> arm), "arm > FP in a/10
+seeds, significant (in either direction) in b/10". *Joint* = authors' procedure (KMeans on FP + arm pooled);
+*per-arm* = each arm clustered on its own (`scripts/t3_separate.py`).
+| Task / arm | Joint | Per-arm |
+|---|---|---|
+| CIFAR-10 DP | 0.95 -> 0.95, 3/10, 1/10 | 0.95 -> 0.95, 6/10, 0/10 |
+| CIFAR-10 dp-paper | 0.96 -> 0.96, 6/10, 2/10 | 0.95 -> 0.95, 4/10, 0/10 |
+| Pizza DP | 0.87 -> 0.84, 2/10, 1/10 | 0.85 -> 0.79, 0/10, 2/10 |
+| Pizza dp-paper | **0.47 -> 0.71, 10/10, 10/10** | 0.85 -> 0.73, **0/10**, 1/10 |
+| Teddy DP | 0.80 -> 0.87, 9/10, 2/10 | 0.86 -> 0.80, **0/10**, 0/10 |
+| Teddy dp-paper | 0.86 -> 0.85, 3/10, 1/10 | 0.86 -> 0.88, 7/10, 2/10 |
+
+CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/10, sig 1/10; dp-paper 10/10, sig
+5/10, 0.94 -> 0.97). Pizza dp-paper joint CLIP (FP 0.71 -> 0.85, sig 8/10) also drops to 0.92 -> 0.86 per-arm.
+
+**What this says**
+- RQ1-RQ3 at 50 seeds confirm the 30-seed picture: our DP loses seeds (teddy, nearly pizza), dp-paper does not; RQ2
+  ~100% in all arms; the only paper-direction RQ3 effect is pizza dp-paper (121 vs 74, paper 123 vs 84), now
+  stronger; teddy goes the other way.
+- **The one strong diversity result (pizza dp-paper, 10/10 significant) is an artefact of the joint clustering.** The
+  same FP images score 0.87 when clustered with DP and 0.47 when clustered with dp-paper. dp-paper's style LoRA
+  gives its images a distinct look, so the pooled KMeans partly separates the arms and FP lands in few clusters.
+  Clustered separately, dp-paper is *less* diverse than FP (0.73 vs 0.85). Teddy DP's joint advantage also
+  reverses per-arm. See issue 8.
+
+## (from WORKLOG) Log 2026-11-26 .. 2026-12-02, entries (23)-(30)
+
+- **2026-11-26** WORKLOG condensed to the current state for review; full history moved to
+  `docs/worklog_history.md` (entries (1)-(22)). `scripts/queue_100.sh` running.
+- **2026-11-27** 50-seed results for CIFAR-10, pizza and teddy (section 3b). Per-arm Table-3 clustering
+  (`scripts/t3_separate.py`, CPU) shows the pizza dp-paper diversity effect is an artefact of the joint clustering
+  (issue 8). CelebA at 50 running.
+- **2026-11-27 (23)** Plan until 2026-12-02, `scripts/queue_weekend.sh` replaces `queue_100.sh` (stopped by hand;
+  its CelebA dp-paper run to 50 was left to finish). Two additions:
+  1. **New arm `dp-paper-nostyle`** (`configs/<task>_nostyle.yaml`): dp-paper prompts (same cache, same latents) on
+     FP's weights (concept LoRA at 1.0, no style LoRA). Separates the prompt effect from the style-LoRA confound
+     (issue 2). CIFAR-10 / pizza / teddy only (CelebA dp-paper has no style LoRA).
+  2. **Pre-registered RQ6 test** (`scripts/div_perm.py`), fixed now, before the results it produces are read, and
+     the only diversity test used to answer "is DP more diverse?" from here on. Primary: Eq. 6 (mean pairwise
+     cosine distance), ResNet-50 V2 features of the classifier input, failure images of valid seeds, per level,
+     each arm vs FP; two-sided permutation test on D_arm - D_FP (10k), 95% bootstrap CI over images; Holm per arm
+     over all task x level tests. Secondary: same with CLIP. Replaces the paired t over overlapping subsamples
+     (Eq. 6 above) and over the 6 K values (Table 3), whose samples are not independent (issue 1). (A smoke test on
+     teddy was run while writing the script; phase 0 recomputes it unchanged.)
+  - **Correction (RQ4/RQ5):** the MTurk study in Maryam's repo asked workers for the category / attributes of the
+    paper's images, i.e. validity and label preservation. It says nothing about diversity, so it cannot support
+    RQ6.
+- **2026-11-27 (23b)** RQ4/RQ5 reanalysed from the raw MTurk answers (issue 9): CelebA high matches Table 2
+  exactly; CelebA low and pizza DP do not (pizza label preservation 61.5 / 52.1% vs the paper's 85.3%); the raw
+  answers for CIFAR-10, teddy and pizza FP are not in Maryam's repo.
+- **2026-11-28 (24) Phase 0 done** (CelebA at 50 + pre-registered RQ6 test on all 50-seed data;
+  [docs/auto_results.md](docs/auto_results.md)).
+  - **CelebA at 50:** RQ1-RQ3 no difference in either arm (validity 98% everywhere; low-level effectiveness 71 / 71 /
+    69%; iterations p >= 0.49). Per-arm Table-3 clustering: FP >= both DP arms, 0/10 significant.
+  - **Pre-registered RQ6 test (Eq. 6, permutation, Holm over 8 task x level tests per arm):**
+    - **Our DP: 0/16 significant** (ResNet primary and CLIP). All 8 ResNet differences are positive but small
+      (+0.002 to +0.041) with CIs including 0. The clean DP arm is not measurably more diverse than FP on any task.
+    - **dp-paper:** larger on ImageNet only (ResNet pizza +0.15 / +0.13, teddy +0.05 / +0.06; raw p 0.007-0.018),
+      but **no primary (ResNet) test survives Holm** (smallest 0.054). Secondary CLIP: pizza low survives (Holm
+      0.0096). Nothing on CIFAR-10 or CelebA, the two tasks where dp-paper's style LoRA is weak (CIFAR-10 0.3) or absent
+      (CelebA).
+    - Eq. 6 (pairwise spread) and per-arm Table-3 (cluster coverage) disagree on pizza dp-paper: more spread but
+      fewer evenly filled clusters. Consistent with a style LoRA that adds a distinct look rather than variety.
+  - Phase A next (dp-paper-nostyle, CIFAR-10 39/50 at 00:47) decides whether the ImageNet dp-paper effect is the
+    prompts or the style LoRA.
+- **2026-11-28 (25) Phase A done: dp-paper-nostyle at 50 (CIFAR-10, pizza, teddy). The dp-paper effects are the
+  style LoRA, not the prompts.**
+  - **Pizza:** Maryam's dp-paper prompts are word-for-word our DP prompts ("A photo of a pizza on a plate", 50/50
+    seeds), so the no-style arm = our DP arm (same prompt, weights, latents) and reproduced it **bit-identically**
+    (validity 58%, iterations 73, every diversity value; also a determinism check). On pizza, dp-paper vs DP
+    differ only in the style LoRA, so **all of dp-paper's pizza effects come from the style LoRA**: the RQ3 slowdown
+    (121 vs 74 it, p=0.006 -> 73, p=0.89), the RQ6 gain (ResNet +0.15 / +0.13 -> +0.02 / +0.02, p ~0.6; CLIP pizza
+    low +0.083, Holm 0.0096 -> -0.006, p=0.57) and the higher seed validity (86% -> 58%).
+  - **Teddy** (prompts differ from our DP, same as dp-paper): without the style LoRA (dp-paper's concept LoRA was at
+    0.01, here 1.0) the ResNet gain shrinks from +0.05 / +0.06 (raw p 0.016 / 0.012) to +0.03 / +0.01 (p 0.26 /
+    0.69), and seed validity falls to 64% (FP 90%, p=0.004), like our DP (54%). The faster search at the high level
+    stays (7 -> 4 it, p=0.047), as in our DP.
+  - **CIFAR-10:** nothing in either arm (all p >= 0.33).
+  - **Pre-registered RQ6 test, dp-paper-nostyle: 0/12 significant** (ResNet and CLIP, raw p >= 0.26).
+    Per-arm Table-3 clustering agrees: no-style never higher than FP on pizza or teddy ResNet (0/10, 1/10 seeds).
+  - **So with FP's weights, no DP prompt variant (ours or Maryam's) is more diverse than FP on any task under the
+    pre-registered test.** The only diversity, efficiency and validity differences in Maryam's DP runs come from the
+    style LoRA (issue 2). Next: phase B (all arms to 100), started 07:29.
+- **2026-11-29 (26) Phase B, CIFAR-10 at 100 seeds** (paper's N): the 50-seed picture holds. RQ1 validity FP 90% /
+  DP 81% / dp-paper 86% (p=0.11 / 0.51); RQ2 low 94 / 91 / 91%; RQ3 low 69 / 61 / 54 it (p=0.38 / 0.066, both arms
+  slightly faster, n.s.). Pre-registered RQ6 test: all 8 CIFAR-10 tests n.s. (raw p >= 0.30; differences <= 0.009,
+  CIs within +-0.04). The paper's CIFAR-10 claims hold for effectiveness, not for diversity. Pizza to 100 running.
+- **2026-11-30 (27) Phase B, pizza at 100 seeds.** Our DP: no difference from FP in anything (validity 77 / 65%,
+  p=0.086; RQ3 75 / 71 it; RQ6 all 4 tests p >= 0.52, differences <= 0.008). dp-paper keeps its style-LoRA effects
+  and they firm up: RQ3 slower at both levels (low 75 -> 120 it, p=6e-5; high 13 -> 19, p=0.0014); RQ6 ResNet +0.093 /
+  +0.079 (raw p 0.006 / 0.024, Holm 0.050 / 0.12, primary still not significant after correction), CLIP low +0.061
+  (Holm 0.0008). Since pizza dp-paper and our DP share every prompt (entry (25)), these are pure style-LoRA effects.
+  Note: phase C will rerun pizza nostyle to 100, which is by construction identical to pizza DP at 100 (a second
+  determinism check, ~5 GPU-h). Teddy to 100 running.
+- **2026-11-30 (28) Phase B done: CIFAR-10, pizza, teddy at the paper's 100 seeds.**
+  - **Teddy:** our DP loses seeds massively (validity 91 -> 57%, p=4e-8; descriptor furniture labelled instead of the
+    bear, issue 4); dp-paper does not (93%). RQ2 100% everywhere; RQ3 both DP arms slightly faster (46 -> 32 / 36 it,
+    p=0.053 / 0.097).
+  - **Pre-registered RQ6 test at 100 seeds (Holm over the 6 tests at 100 + CelebA's 2 at 50, per arm):**
+    - **Our DP: 0/12 significant.** Largest effect teddy low ResNet +0.034 (raw p=0.05, Holm 0.40).
+    - **dp-paper: primary ResNet now significant in 3/6** (pizza low +0.093, Holm 0.038; teddy low +0.050, Holm
+      0.013; teddy high +0.062, Holm 0.0008); CIFAR-10 nothing. CLIP: pizza low only.
+  - So the only arm with a robust diversity gain is the one with the style LoRA. For pizza it is proven to be the
+    LoRA (identical prompts, entry (25)); for teddy, the nostyle arm at 50 lost it (+0.03 / +0.01, n.s.), and phase C
+    (nostyle to 100, running since 04:45) gives the same-N comparison. Then phase D (CelebA to 100).
+- **2026-11-30 (29) Phase C done: dp-paper-nostyle at 100 seeds. The style-LoRA confound is confirmed on every task.**
+  - **Pizza:** nostyle = our DP **record for record (100/100 identical)**, as predicted (same prompts and weights):
+    the pipeline is deterministic, and dp-paper's pizza effects (RQ3 120 vs 75 it, p=6e-5; ResNet +0.093, Holm 0.038;
+    CLIP +0.061, Holm 0.0008) are entirely the style LoRA.
+  - **Teddy:** dp-paper's ResNet gain (+0.050 / +0.062, Holm 0.013 / 0.0008) shrinks to +0.026 / +0.018 without the
+    style LoRA (Holm 0.67 / 1). Seed validity drops from 93% to 60% (FP 91%, p=4e-7). Her style LoRA (with the concept
+    LoRA at 0.01) both adds diversity and protects validity; her prompts alone do neither.
+  - **CIFAR-10:** no effect with or without the style LoRA.
+  - **Pre-registered RQ6, dp-paper-nostyle at 100: 0/12 significant** (raw p >= 0.11).
+  - Section 1 now has the bottom line. Phase D (CelebA fp / dp / dp-paper to 100) started 16:36, ~30 h.
+- **2026-12-02 (30) Phase D done: CelebA at 100 seeds; queue_weekend finished (16:50).**
+  - CelebA: no difference in anything. Validity 98 / 98 / 97%; low-level effectiveness 59 / 63 / 65% (p=0.66 /
+    0.46); iterations 112 / 117 / 116 (p >= 0.79). Pre-registered RQ6: 0/8 significant (raw p >= 0.31); dp-paper,
+    which has no style LoRA on CelebA, is if anything slightly *less* diverse (ResNet low -0.028, CLIP -0.013 / -0.010).
+  - **Final tally, pre-registered RQ6 at 100 seeds:** our DP 0/16, dp-paper-nostyle 0/12, dp-paper 4/16 (ResNet
+    pizza low, teddy low / high; CLIP pizza low), all four on ImageNet where it uses the style LoRA, all shown to
+    vanish without it (entries (25), (29)). CelebA is a fourth task where dp-paper has no style LoRA and no effect.
+  - Open (section 5): ask Maryam for the Table-2 RQ4/RQ5 script and the missing MTurk answers (issue 9); decide the
+    framing (replication / negative result vs. style LoRA as the diversity mechanism). Optional SD 3.5 extension
+    still not started.
