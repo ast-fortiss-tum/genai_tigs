@@ -11,7 +11,9 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 
 - **Effectiveness (RQ2) and efficiency (RQ3) reproduce:** DP is as effective as FP; our FP reproduces Table 2.
 - **The diversity claim (RQ6) does not:** no prompt-only DP variant (ours or Maryam's prompts) is more diverse than
-  FP on any task under a pre-registered test (0/16 and 0/12 significant).
+  FP under a pre-registered Eq. 6 test (0/16 and 0/12 significant). With the paper's own Table-3 metric (coverage of
+  clusters of all inputs) the only strong gain is pizza with the style LoRA; prompt-only DP shows at most a weak,
+  mostly non-significant tendency on teddy (and CIFAR-10 CLIP).
 - **The diversity seen in the original DP runs comes from a style LoRA** that Maryam's DP scripts merge and FP does
   not use (not mentioned in the paper). Removing it removes every DP effect: diversity, the pizza slowdown, and the
   higher teddy seed validity (finding 1).
@@ -41,6 +43,9 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 distance) on ResNet-50 features of the classifier input, failure images of valid seeds, per level, each arm vs FP;
 two-sided permutation test (10k) + 95% bootstrap CI over images; Holm per arm over all task x level tests. CLIP is
 secondary. `scripts/div_perm.py`.
+**RQ6, paper's metric (Table 3):** KMeans (K = 2..12) on the union of FP and the arm's failure images; per arm,
+cluster coverage x normalised entropy; paired t over the 6 K values, as in Maryam's `compute_diversity_*.py`.
+Repeated with 10 KMeans seeds because the result depends on the seed (finding 2). `python -m dptig.analyze --table3`.
 
 ## 3. Results at 100 seeds
 
@@ -65,6 +70,18 @@ after Holm.
 | CelebA | +0.039 / +0.018 | -0.028 / +0.006 | - |
 | Significant (ResNet + CLIP) | **0 / 16** | 4 / 16 (3 ResNet + CLIP pizza low) | **0 / 12** |
 
+**RQ6, paper's Table-3 metric (joint clustering).** Mean D over 10 KMeans seeds, FP -> arm, ResNet-50, low / high;
+in brackets: seeds where the arm is significantly higher (+) or lower (-).
+| Task | Our DP | dp-paper | dp-paper-nostyle |
+|---|---|---|---|
+| CIFAR-10 | 0.97 -> 0.96 [0+ 0-] / 0.97 -> 0.95 [0+ 0-] | 0.97 -> 0.96 [0+ 0-] / 0.97 -> 0.97 [1+ 0-] | 0.97 -> 0.97 [0+ 0-] / 0.97 -> 0.97 [0+ 0-] |
+| Pizza | 0.75 -> 0.74 [0+ 2-] / 0.91 -> 0.89 [0+ 0-] | **0.41 -> 0.70 [10+]** / **0.57 -> 0.76 [10+]** | = our DP |
+| Teddy | 0.88 -> 0.91 [0+ 0-] / 0.89 -> 0.93 [2+ 0-] | 0.89 -> 0.83 [0+ 4-] / 0.90 -> 0.89 [0+ 0-] | 0.91 -> 0.94 [4+ 0-] / 0.92 -> 0.94 [0+ 0-] |
+| CelebA | 0.90 -> 0.94 [3+ 0-] / 0.92 -> 0.93 [0+ 0-] | 0.92 -> 0.89 [0+ 4-] / 0.94 -> 0.94 [0+ 0-] | - |
+
+CLIP: same picture; pizza dp-paper 10+ / 7+, prompt-only arms slightly higher on CIFAR-10 low (4/10 seeds
+significant) and lower on pizza / CelebA. Per-seed numbers: `runs/main/analysis/<task>_fp_vs_<arm>_n100_*.json`.
+
 Pizza `dp-paper-nostyle` equals our `dp` record for record (100/100): the prompts are identical (finding 1), and the
 pipeline is deterministic.
 
@@ -74,17 +91,18 @@ pipeline is deterministic.
    in prompt *and* weights; on teddy the concept LoRA is at 0.01, i.e. practically off. The paper (and the
    co-authors' answer of 2026-11-13) says there is no style LoRA. The `dp-paper-nostyle` arm isolates it:
    - Pizza: her prompts are word-for-word ours ("A photo of a pizza on a plate"), so the style LoRA is the *only*
-     difference between her DP and ours. All her pizza effects vanish without it: RQ3 120 -> 71 it, RQ6 ResNet
-     +0.093 -> +0.001, CLIP +0.061 -> -0.001, validity 85 -> 65%.
+     difference between her DP and ours. All her pizza effects vanish without it: RQ3 120 -> 71 it; Table-3
+     coverage (ResNet low) FP 0.41 -> 0.70, 10/10 seeds significant, becomes 0.75 -> 0.74; Eq. 6 +0.093 -> +0.001;
+     validity 85 -> 65%.
    - Teddy: RQ6 +0.050 / +0.062 (Holm 0.013 / 0.0008) -> +0.026 / +0.018 (Holm 0.67 / 1); validity 93 -> 60%.
    - CIFAR-10 (weak style LoRA) and CelebA (none): no effect in any arm.
-2. **Table 3's diversity analysis is not reliable.** (a) KMeans is fit on FP and DP images pooled
-   (`compute_diversity_*.py`), so each arm's score depends on the other: when DP images look systematically different
-   (style LoRA), FP lands in few clusters. At 50 seeds this alone gives pizza dp-paper 0.47 -> 0.71, significant for
-   10/10 KMeans seeds; clustered per arm it reverses (0.85 -> 0.73). (b) The t-test pairs the 6 K values computed on
-   the same images (not independent; p overstated), and the result flips direction with the KMeans seed (p from
-   0.01 to 0.97 on the same images). Recommendation: per-arm clustering or Eq. 6 with a permutation / bootstrap test
-   over images, as in section 3.
+2. **Table 3's statistics are fragile (the metric itself is sound).** Coverage of clusters fit on all techniques'
+   inputs is a standard design and the right one for comparing coverage (clustering each arm on its own makes
+   coverage 1 by construction; an earlier per-arm check in the history is therefore not used). Two problems remain:
+   (a) the result depends on the KMeans seed (same images: p from 0.01 to 0.97, direction flips on CIFAR-10), so
+   one seed is not enough; (b) the t-test pairs the 6 K values computed on the same images, which are not independent,
+   so p is overstated. Recommendation: report over several KMeans seeds, or test with a permutation / bootstrap over
+   images. Note also that the metric and Eq. 6 can disagree (teddy dp-paper: Eq. 6 higher, coverage lower).
 3. **RQ4 / RQ5 (Table 2, columns 6-7) only partly reproduce** from the raw MTurk answers (`scripts/mturk_reanalysis.py`,
    the paper's procedure: 2 assessors, agreement, disagreements excluded).
    - Raw answers exist only for pizza DP (75 low / 85 high images, exactly Table 2's counts) and CelebA DP + FP.
