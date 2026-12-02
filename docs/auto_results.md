@@ -1,24 +1,24 @@
-# Auto-generated results (2026-11-30 16:36)
+# Auto-generated results (2026-12-02 16:49)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-11-30 04:45:01 cifar10 dp-paper-nostyle -> 100 seeds, attempt 1 (have 50)
-2026-11-30 09:35:03 cifar10 dp-paper-nostyle exit 0 (have 100/100)
-2026-11-30 09:36:21 analysis cifar10 fp vs dp-paper-nostyle written
-2026-11-30 09:38:52 t3_separate cifar10 n100 written
-2026-11-30 09:39:38 div_perm cifar10 n100 written
-2026-11-30 09:39:38 imagenet_pizza dp-paper-nostyle -> 100 seeds, attempt 1 (have 50)
-2026-11-30 14:39:39 imagenet_pizza dp-paper-nostyle exit 0 (have 100/100)
-2026-11-30 14:40:52 analysis imagenet_pizza fp vs dp-paper-nostyle written
-2026-11-30 14:43:48 t3_separate imagenet_pizza n100 written
-2026-11-30 14:44:32 div_perm imagenet_pizza n100 written
-2026-11-30 14:44:32 imagenet_teddy dp-paper-nostyle -> 100 seeds, attempt 1 (have 50)
 2026-11-30 16:33:05 imagenet_teddy dp-paper-nostyle exit 0 (have 100/100)
 2026-11-30 16:34:22 analysis imagenet_teddy fp vs dp-paper-nostyle written
 2026-11-30 16:35:51 t3_separate imagenet_teddy n100 written
 2026-11-30 16:36:38 div_perm imagenet_teddy n100 written
+2026-11-30 16:36:42 phase C pushed
+2026-11-30 16:36:42 celebahq fp -> 100 seeds, attempt 1 (have 50)
+2026-12-01 09:22:02 celebahq fp exit 0 (have 100/100)
+2026-12-01 09:22:02 celebahq dp -> 100 seeds, attempt 1 (have 50)
+2026-12-02 01:13:49 celebahq dp exit 0 (have 100/100)
+2026-12-02 01:13:49 celebahq dp-paper -> 100 seeds, attempt 1 (have 50)
+2026-12-02 16:44:47 celebahq dp-paper exit 0 (have 100/100)
+2026-12-02 16:46:08 analysis celebahq fp vs dp written
+2026-12-02 16:47:25 analysis celebahq fp vs dp-paper written
+2026-12-02 16:49:17 t3_separate celebahq n100 written
+2026-12-02 16:49:53 div_perm celebahq n100 written
 ```
 
 ## Seeds per arm
@@ -28,7 +28,7 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 | cifar10 | 100 | 100 | 100 | 100 |
 | imagenet_pizza | 100 | 100 | 100 | 100 |
 | imagenet_teddy | 100 | 100 | 100 | 100 |
-| celebahq | 50 | 50 | 50 | 0 |
+| celebahq | 100 | 100 | 100 | 0 |
 
 ## RQ1-RQ3 (paired: first n seeds common to FP and arm)
 
@@ -45,8 +45,8 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | imagenet_teddy | dp | 100 | 91 / 57 (4.3e-08) | 100 / 100 (1) | 46 / 32 (0.053) | 6 / 4 (0.15) |
 | imagenet_teddy | dp-paper | 100 | 91 / 93 (0.8) | 100 / 100 (1) | 46 / 36 (0.097) | 6 / 5 (0.095) |
 | imagenet_teddy | dp-paper-nostyle | 100 | 91 / 60 (4e-07) | 100 / 100 (1) | 46 / 36 (0.092) | 6 / 4 (0.21) |
-| celebahq | dp | 50 | 98 / 98 (1) | 71 / 71 (1) | 102 / 112 (0.49) | 28 / 26 (0.82) |
-| celebahq | dp-paper | 50 | 98 / 98 (1) | 71 / 69 (1) | 102 / 98 (0.76) | 28 / 25 (0.63) |
+| celebahq | dp | 100 | 98 / 98 (1) | 59 / 63 (0.66) | 112 / 117 (0.79) | 30 / 29 (0.83) |
+| celebahq | dp-paper | 100 | 98 / 97 (1) | 59 / 65 (0.46) | 112 / 116 (0.83) | 30 / 27 (0.54) |
 
 ## RQ6 diversity, pre-registered test (WORKLOG (23))
 
@@ -60,32 +60,32 @@ Eq. 6 on the classifier input, failure images; diff = D_arm - D_FP; permutation 
 | dp | resnet50 | imagenet_pizza | high | 100 | 0.411 | 0.414 | +0.003 [-0.050, +0.059] | 0.906 | 1 |
 | dp | resnet50 | imagenet_teddy | low | 100 | 0.543 | 0.577 | +0.034 [+0.002, +0.066] | 0.05 | 0.4 |
 | dp | resnet50 | imagenet_teddy | high | 100 | 0.559 | 0.582 | +0.023 [-0.010, +0.054] | 0.144 | 1 |
-| dp | resnet50 | celebahq | low | 50 | 0.624 | 0.664 | +0.041 [-0.076, +0.157] | 0.51 | 1 |
-| dp | resnet50 | celebahq | high | 50 | 0.634 | 0.653 | +0.019 [-0.059, +0.099] | 0.631 | 1 |
+| dp | resnet50 | celebahq | low | 100 | 0.614 | 0.652 | +0.039 [-0.055, +0.131] | 0.426 | 1 |
+| dp | resnet50 | celebahq | high | 100 | 0.616 | 0.634 | +0.018 [-0.043, +0.074] | 0.555 | 1 |
 | dp | clip | cifar10 | low | 100 | 0.221 | 0.222 | +0.001 [-0.019, +0.019] | 0.953 | 1 |
 | dp | clip | cifar10 | high | 100 | 0.221 | 0.228 | +0.007 [-0.012, +0.027] | 0.473 | 1 |
 | dp | clip | imagenet_pizza | low | 100 | 0.147 | 0.146 | -0.001 [-0.017, +0.014] | 0.877 | 1 |
 | dp | clip | imagenet_pizza | high | 100 | 0.172 | 0.164 | -0.008 [-0.032, +0.018] | 0.519 | 1 |
 | dp | clip | imagenet_teddy | low | 100 | 0.230 | 0.239 | +0.009 [-0.015, +0.031] | 0.495 | 1 |
 | dp | clip | imagenet_teddy | high | 100 | 0.234 | 0.247 | +0.013 [-0.009, +0.035] | 0.244 | 1 |
-| dp | clip | celebahq | low | 50 | 0.396 | 0.376 | -0.020 [-0.051, +0.013] | 0.193 | 1 |
-| dp | clip | celebahq | high | 50 | 0.388 | 0.390 | +0.002 [-0.025, +0.027] | 0.89 | 1 |
+| dp | clip | celebahq | low | 100 | 0.384 | 0.374 | -0.010 [-0.035, +0.016] | 0.391 | 1 |
+| dp | clip | celebahq | high | 100 | 0.381 | 0.385 | +0.004 [-0.014, +0.024] | 0.653 | 1 |
 | dp-paper | resnet50 | cifar10 | low | 100 | 0.537 | 0.540 | +0.003 [-0.022, +0.028] | 0.819 | 1 |
 | dp-paper | resnet50 | cifar10 | high | 100 | 0.542 | 0.546 | +0.003 [-0.025, +0.032] | 0.805 | 1 |
 | dp-paper | resnet50 | imagenet_pizza | low | 100 | 0.363 | 0.457 | +0.093 [+0.033, +0.156] | 0.0063 | 0.0378 ** |
 | dp-paper | resnet50 | imagenet_pizza | high | 100 | 0.411 | 0.490 | +0.079 [+0.015, +0.144] | 0.0243 | 0.121 |
 | dp-paper | resnet50 | imagenet_teddy | low | 100 | 0.543 | 0.593 | +0.050 [+0.019, +0.082] | 0.0018 | 0.0126 ** |
 | dp-paper | resnet50 | imagenet_teddy | high | 100 | 0.559 | 0.621 | +0.062 [+0.031, +0.096] | 0.0001 | 0.0008 ** |
-| dp-paper | resnet50 | celebahq | low | 50 | 0.624 | 0.632 | +0.008 [-0.108, +0.133] | 0.896 | 1 |
-| dp-paper | resnet50 | celebahq | high | 50 | 0.634 | 0.635 | +0.002 [-0.082, +0.088] | 0.975 | 1 |
+| dp-paper | resnet50 | celebahq | low | 100 | 0.614 | 0.586 | -0.028 [-0.134, +0.071] | 0.602 | 1 |
+| dp-paper | resnet50 | celebahq | high | 100 | 0.616 | 0.622 | +0.006 [-0.058, +0.072] | 0.856 | 1 |
 | dp-paper | clip | cifar10 | low | 100 | 0.221 | 0.230 | +0.008 [-0.011, +0.026] | 0.396 | 1 |
 | dp-paper | clip | cifar10 | high | 100 | 0.221 | 0.229 | +0.009 [-0.008, +0.026] | 0.299 | 1 |
 | dp-paper | clip | imagenet_pizza | low | 100 | 0.147 | 0.208 | +0.061 [+0.033, +0.089] | 0.0001 | 0.0008 ** |
 | dp-paper | clip | imagenet_pizza | high | 100 | 0.172 | 0.217 | +0.045 [+0.013, +0.077] | 0.0083 | 0.0581 |
 | dp-paper | clip | imagenet_teddy | low | 100 | 0.230 | 0.241 | +0.011 [-0.013, +0.036] | 0.372 | 1 |
 | dp-paper | clip | imagenet_teddy | high | 100 | 0.234 | 0.258 | +0.024 [+0.002, +0.046] | 0.0449 | 0.269 |
-| dp-paper | clip | celebahq | low | 50 | 0.396 | 0.388 | -0.008 [-0.039, +0.023] | 0.574 | 1 |
-| dp-paper | clip | celebahq | high | 50 | 0.388 | 0.382 | -0.007 [-0.035, +0.020] | 0.628 | 1 |
+| dp-paper | clip | celebahq | low | 100 | 0.384 | 0.371 | -0.013 [-0.039, +0.012] | 0.307 | 1 |
+| dp-paper | clip | celebahq | high | 100 | 0.381 | 0.371 | -0.010 [-0.029, +0.009] | 0.332 | 1 |
 | dp-paper-nostyle | resnet50 | cifar10 | low | 100 | 0.537 | 0.547 | +0.010 [-0.016, +0.038] | 0.446 | 1 |
 | dp-paper-nostyle | resnet50 | cifar10 | high | 100 | 0.542 | 0.543 | +0.001 [-0.027, +0.028] | 0.949 | 1 |
 | dp-paper-nostyle | resnet50 | imagenet_pizza | low | 100 | 0.363 | 0.364 | +0.001 [-0.045, +0.045] | 0.968 | 1 |
