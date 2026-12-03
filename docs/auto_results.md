@@ -1,12 +1,9 @@
-# Auto-generated results (2026-12-02 17:38)
+# Auto-generated results (2026-12-03 03:47)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-11-30 16:35:51 t3_separate imagenet_teddy n100 written
-2026-11-30 16:36:38 div_perm imagenet_teddy n100 written
-2026-11-30 16:36:42 phase C pushed
 2026-11-30 16:36:42 celebahq fp -> 100 seeds, attempt 1 (have 50)
 2026-12-01 09:22:02 celebahq fp exit 0 (have 100/100)
 2026-12-01 09:22:02 celebahq dp -> 100 seeds, attempt 1 (have 50)
@@ -19,16 +16,19 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-02 16:49:53 div_perm celebahq n100 written
 2026-12-02 16:49:58 phase D pushed
 2026-12-02 16:49:58 QUEUE_WEEKEND DONE
+2026-12-02 17:48:19 queue_fpstyle start
+2026-12-02 17:48:19 imagenet_teddy fp-style -> 100 seeds, attempt 1 (have 0)
+2026-12-03 03:47:25 imagenet_teddy fp-style exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
 
-| Task | fp | dp | dp-paper | dp-paper-nostyle |
-|---|---|---|---|---|
-| cifar10 | 100 | 100 | 100 | 100 |
-| imagenet_pizza | 100 | 100 | 100 | 100 |
-| imagenet_teddy | 100 | 100 | 100 | 100 |
-| celebahq | 100 | 100 | 100 | 0 |
+| Task | fp | dp | dp-paper | dp-paper-nostyle | fp-style |
+|---|---|---|---|---|---|
+| cifar10 | 100 | 100 | 100 | 100 | 0 |
+| imagenet_pizza | 100 | 100 | 100 | 100 | 0 |
+| imagenet_teddy | 100 | 100 | 100 | 100 | 100 |
+| celebahq | 100 | 100 | 100 | 0 | 0 |
 
 ## RQ1-RQ3 (paired: first n seeds common to FP and arm)
 
@@ -45,6 +45,7 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | imagenet_teddy | dp | 100 | 91 / 57 (4.3e-08) | 100 / 100 (1) | 46 / 32 (0.053) | 6 / 4 (0.15) |
 | imagenet_teddy | dp-paper | 100 | 91 / 93 (0.8) | 100 / 100 (1) | 46 / 36 (0.097) | 6 / 5 (0.095) |
 | imagenet_teddy | dp-paper-nostyle | 100 | 91 / 60 (4e-07) | 100 / 100 (1) | 46 / 36 (0.092) | 6 / 4 (0.21) |
+| imagenet_teddy | fp-style | 100 | 91 / 94 (0.59) | 100 / 100 (1) | 46 / 52 (0.55) | 6 / 5 (0.63) |
 | celebahq | dp | 100 | 98 / 98 (1) | 59 / 63 (0.66) | 112 / 117 (0.79) | 30 / 29 (0.83) |
 | celebahq | dp-paper | 100 | 98 / 97 (1) | 59 / 65 (0.46) | 112 / 116 (0.83) | 30 / 27 (0.54) |
 
