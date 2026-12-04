@@ -898,3 +898,11 @@ CLIP, per-arm: the only case where DP is consistently higher is CIFAR-10 (DP 10/
 - The per-arm clustering check of 2026-11-27 (`scripts/t3_separate.py`, issue 8 "joint-clustering artefact") was
   wrong as a coverage measure: KMeans fit on one arm's images makes coverage 1 by construction. Issue 8 is withdrawn;
   the joint metric is sound, only its statistics (paired t over K, single KMeans seed) are fragile.
+
+### (31) 2026-12-04: fp-style control (FP prompt + dp-paper's style LoRA), pizza and teddy, 100 seeds
+Runs: `scripts/queue_fpstyle.sh` (teddy 2026-12-02 17:48 -> 12-03 03:47; pizza -> 12-04 05:50), configs
+`configs/imagenet_{pizza,teddy}_fpstyle.yaml` (`sd_for('fp')` verified equal to the original `sd_for('dp-paper')`).
+Analysis: `scripts/t3_perm.py` with ref fp-style / arm dp-paper and ref fp / arm fp-style on both tasks (Holm over the
+4 tests per feature). Results and reading in WORKLOG section 5: the style LoRA alone reproduces every dp-paper effect;
+with it held fixed, DP prompts add no coverage on pizza and lower it on teddy. A teddy-only run of the same tests
+(2026-12-03, `t3perm_*_teddy_n100.json`) gave identical raw p up to permutation noise.

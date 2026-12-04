@@ -1,4 +1,4 @@
-# DP-TIG reimplementation: summary for review (2026-12-02)
+# DP-TIG reimplementation: summary for review (2026-12-04)
 
 Independent reimplementation of the paper's extension ("Prompt Diversity for Diffusion-Based Test Input
 Generation"): DP-TIG (LLM-generated target + descriptor prompts) vs FP-TIG (fixed prompt), same SD 1.5 + GA search,
@@ -17,6 +17,10 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 - **The diversity seen in the original DP runs comes from a style LoRA** that Maryam's DP scripts merge and FP does
   not use (not mentioned in the paper). Removing it removes every DP effect: diversity, the pizza slowdown, and the
   higher teddy seed validity (finding 1).
+- **The fp-style control confirms it (2026-12-04):** FP's fixed prompt on dp-paper's exact weights reproduces every
+  dp-paper effect (pizza diversity, pizza slowdown, teddy validity). With the style LoRA held fixed, DP prompts add
+  no diversity on pizza (0.704 vs 0.707, p=0.97) and *reduce* it on teddy (0.917 -> 0.755, Holm 0.002). The diversity
+  comes from the style LoRA, not from prompt diversity (section 5).
 - **Seed validity (RQ1) goes against the paper on teddy** for prompt-only DP (57-60% vs FP 91%, p < 1e-6).
 - **RQ4 / RQ5 (human study) only partly reproduce** from the raw MTurk answers; pizza label preservation does not
   (52-62% vs 85% in Table 2), and most raw answers are not in Maryam's repo (finding 3).
@@ -30,7 +34,7 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 | `dp` (ours) | Llama-3-8B with the paper's Fig. 3 instruction: class + sampled descriptor ("A photo of a teddy bear sitting on a chair") | concept LoRA (as the paper says) |
 | `dp-paper` (Maryam's code) | her per-task LLM instruction, verbatim | concept LoRA **merged with a style LoRA** (concept/style: CIFAR-10 0.7/0.3, pizza 0.5/0.5, teddy 0.01/0.3; CelebA none) |
 | `dp-paper-nostyle` | same prompts as `dp-paper` (same cache) | concept LoRA only, as FP (`configs/<task>_nostyle.yaml`) |
-| `fp-style` (running) | FP's fixed prompt | exactly `dp-paper`'s weights: concept + style LoRA (`configs/<task>_fpstyle.yaml`); pizza and teddy only |
+| `fp-style` | FP's fixed prompt | exactly `dp-paper`'s weights: concept + style LoRA (`configs/<task>_fpstyle.yaml`); pizza and teddy only |
 
 **Settings** (match the code that produced Table 2, confirmed against Maryam's scripts)
 - SD 1.5, 512x512, 25 steps, TGate; guidance 3.5 for the seed image, 1.4 for mutants.
@@ -159,13 +163,51 @@ So the paper cannot be submitted as written (diversity is its selling point). Tw
 2. **Reframing: the style LoRA as the diversity mechanism**, DP prompts as the delivery. Needs evidence that the
    prompts add anything once the style LoRA is held fixed -> the `fp-style` experiment below.
 
-**Running (started 2026-12-02 17:48): `fp-style`** = FP prompts on exactly dp-paper's weights (concept + style LoRA,
-same adapter weights), teddy then pizza, 100 seeds (`scripts/queue_fpstyle.sh`; ~1-1.5 days, teddy first).
-Comparisons it enables (Table-3 metric + permutation test, `scripts/t3_perm.py 100 <out> <ref> <arms> <tasks>`):
-- **dp-paper vs fp-style** (same weights, only the prompt differs): do DP prompts add diversity on top of the style
-  LoRA? If not, option 2 has no prompt contribution to report.
-- **fp-style vs fp** (same prompt, only the style LoRA differs): how much diversity the style LoRA alone gives.
-- Also RQ1-RQ3 for fp-style vs fp: does the style LoRA alone produce the pizza slowdown and keep teddy seeds valid?
+**fp-style result (2026-12-04): option 2 has no prompt contribution.** `fp-style` = FP's fixed prompt on exactly
+dp-paper's weights (concept + style LoRA, same adapter weights, same latents), 100 seeds on pizza and teddy
+(`configs/<task>_fpstyle.yaml`, `scripts/queue_fpstyle.sh`). Table-3 metric + permutation test (`scripts/t3_perm.py`),
+Holm per comparison and feature over the 4 task x level tests; "higher" = KMeans seeds (of 10) where the second arm
+is higher.
+
+*Prompt effect with the style LoRA fixed: dp-paper vs fp-style* (`runs/main/analysis/t3perm_dppaper_vs_fpstyle_n100.json`)
+| Task | Level | Feature | D fp-style | D dp-paper | higher | p | Holm |
+|---|---|---|---|---|---|---|---|
+| Pizza | low | ResNet | 0.704 | 0.707 | 6 | 0.97 | 1 |
+| Pizza | high | ResNet | 0.733 | 0.771 | 9 | 0.63 | 1 |
+| Pizza | low | CLIP | 0.836 | 0.850 | 10 | 0.73 | 1 |
+| Pizza | high | CLIP | 0.843 | 0.865 | 10 | 0.59 | 1 |
+| Teddy | low | ResNet | 0.917 | 0.755 | 0 | 0.0004 | **0.002** |
+| Teddy | high | ResNet | 0.921 | 0.823 | 0 | 0.0014 | **0.004** |
+| Teddy | low | CLIP | 0.950 | 0.850 | 0 | 0.0074 | **0.030** |
+| Teddy | high | CLIP | 0.957 | 0.920 | 0 | 0.072 | 0.22 |
+
+*Style-LoRA effect with the prompt fixed: fp-style vs fp* (`runs/main/analysis/t3perm_fpstyle_vs_fp_n100.json`)
+| Task | Level | Feature | D fp | D fp-style | higher | p | Holm |
+|---|---|---|---|---|---|---|---|
+| Pizza | low | ResNet | 0.459 | 0.761 | 10 | 0.0096 | **0.038** |
+| Pizza | high | ResNet | 0.667 | 0.774 | 10 | 0.082 | 0.096 |
+| Pizza | low | CLIP | 0.584 | 0.834 | 10 | 0.011 | **0.046** |
+| Pizza | high | CLIP | 0.795 | 0.821 | 10 | 0.57 | 0.57 |
+| Teddy | low | ResNet | 0.851 | 0.923 | 10 | 0.048 | 0.096 |
+| Teddy | high | ResNet | 0.869 | 0.936 | 10 | 0.010 | **0.038** |
+| Teddy | low | CLIP | 0.914 | 0.952 | 10 | 0.22 | 0.44 |
+| Teddy | high | CLIP | 0.926 | 0.964 | 10 | 0.095 | 0.29 |
+
+*RQ1-RQ3, fp-style vs fp* ([docs/auto_results.md](docs/auto_results.md)): pizza validity 92 vs 77% (p=0.006),
+iterations low 122 vs 75 (p=1e-5), high 21 vs 13 (p=3e-5); teddy validity 94 vs 91% (p=0.59), iterations 52 vs 46
+(p=0.55). So the style LoRA alone reproduces dp-paper's pizza slowdown (120 it) and its teddy validity (93%).
+
+Reading: (a) the style LoRA alone raises joint coverage (higher in 80/80 KMeans-seed comparisons, 4/8 tests
+significant after Holm), the largest effect being pizza low (0.46 -> 0.76, the same size as the original dp-paper
+"effect"); (b) once the style LoRA is held fixed, Maryam's DP prompts add nothing on pizza (they are 3 near-template
+prompts, finding 6) and make teddy failures significantly *less* diverse. Note the D values of a group shift between
+comparisons because the clustering is refit on each pair of arms; compare within a table only. Same caveat as before:
+the permutation test is post hoc; fp-style was planned on 2026-12-02 before its results were seen.
+
+Consequence for the options: option 2 ("DP prompts deliver the diversity") is not supported; a reframing would be
+about **weight-space style adapters as a diversity mechanism for FP-TIG**, i.e. a different paper with prompts as a
+non-factor. Option 1 (replication / negative result) is now backed by a complete 2x2 on pizza and teddy
+(prompt {fixed, DP} x style LoRA {off, on}: fp, dp-paper-nostyle, fp-style, dp-paper).
 
 **Still open regardless of the option**
 1. Questions for Maryam: were the style LoRAs used in the DP runs on purpose? Which script / spreadsheet produced
@@ -184,6 +226,7 @@ Comparisons it enables (Table-3 metric + permutation test, `scripts/t3_perm.py 1
 | Per-arm vs joint Table-3 clustering | `scripts/t3_separate.py`; `python -m dptig.analyze --table3` |
 | MTurk reanalysis | `python scripts/mturk_reanalysis.py` (reads Maryam's `evaluation_results/mturk-evaluation/`) |
 | No-style configs | `configs/<task>_nostyle.yaml` (only the two style-LoRA lines removed) |
+| fp-style configs / comparisons | `configs/imagenet_{pizza,teddy}_fpstyle.yaml` (run with `--method fp`); `runs/main/analysis/t3perm_{dppaper_vs_fpstyle,fpstyle_vs_fp}_n100.json` |
 | Per-seed records (prompt, validity, iterations, files) | `runs/main/<task>_<arm>/records.jsonl` |
 | Maryam's code | https://github.com/deeptestai/genai_tigs_diversity (local clone `~/repos/maryam_src/`) |
 
