@@ -1,12 +1,9 @@
-# Auto-generated results (2026-12-03 03:47)
+# Auto-generated results (2026-12-04 05:50)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-11-30 16:36:42 celebahq fp -> 100 seeds, attempt 1 (have 50)
-2026-12-01 09:22:02 celebahq fp exit 0 (have 100/100)
-2026-12-01 09:22:02 celebahq dp -> 100 seeds, attempt 1 (have 50)
 2026-12-02 01:13:49 celebahq dp exit 0 (have 100/100)
 2026-12-02 01:13:49 celebahq dp-paper -> 100 seeds, attempt 1 (have 50)
 2026-12-02 16:44:47 celebahq dp-paper exit 0 (have 100/100)
@@ -19,6 +16,9 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-02 17:48:19 queue_fpstyle start
 2026-12-02 17:48:19 imagenet_teddy fp-style -> 100 seeds, attempt 1 (have 0)
 2026-12-03 03:47:25 imagenet_teddy fp-style exit 0 (have 100/100)
+2026-12-03 03:47:29 fp-style teddy pushed
+2026-12-03 03:47:29 imagenet_pizza fp-style -> 100 seeds, attempt 1 (have 0)
+2026-12-04 05:50:03 imagenet_pizza fp-style exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
@@ -26,7 +26,7 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 | Task | fp | dp | dp-paper | dp-paper-nostyle | fp-style |
 |---|---|---|---|---|---|
 | cifar10 | 100 | 100 | 100 | 100 | 0 |
-| imagenet_pizza | 100 | 100 | 100 | 100 | 0 |
+| imagenet_pizza | 100 | 100 | 100 | 100 | 100 |
 | imagenet_teddy | 100 | 100 | 100 | 100 | 100 |
 | celebahq | 100 | 100 | 100 | 0 | 0 |
 
@@ -42,6 +42,7 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | imagenet_pizza | dp | 100 | 77 / 65 (0.086) | 94 / 97 (0.45) | 75 / 71 (0.75) | 13 / 11 (0.55) |
 | imagenet_pizza | dp-paper | 100 | 77 / 85 (0.21) | 94 / 96 (0.48) | 75 / 120 (5.9e-05) | 13 / 19 (0.0014) |
 | imagenet_pizza | dp-paper-nostyle | 100 | 77 / 65 (0.086) | 94 / 97 (0.45) | 75 / 71 (0.75) | 13 / 11 (0.55) |
+| imagenet_pizza | fp-style | 100 | 77 / 92 (0.0056) | 94 / 91 (0.77) | 75 / 122 (1.3e-05) | 13 / 21 (2.5e-05) |
 | imagenet_teddy | dp | 100 | 91 / 57 (4.3e-08) | 100 / 100 (1) | 46 / 32 (0.053) | 6 / 4 (0.15) |
 | imagenet_teddy | dp-paper | 100 | 91 / 93 (0.8) | 100 / 100 (1) | 46 / 36 (0.097) | 6 / 5 (0.095) |
 | imagenet_teddy | dp-paper-nostyle | 100 | 91 / 60 (4e-07) | 100 / 100 (1) | 46 / 36 (0.092) | 6 / 4 (0.21) |
