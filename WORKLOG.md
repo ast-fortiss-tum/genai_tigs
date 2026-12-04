@@ -216,6 +216,27 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
 2. CelebA FP does not match Table 2 without her `celeb_sd_params` file (finding 8).
 3. Optional: does FP vs DP hold with a modern generator (SD 3.5 Medium / Flux-schnell)? ~2-4 GPU-days.
 
+**Decision 2026-12-04 (Andrea): option 2, paper revision plan.** Storyline: (1) Maryam et al. ICST 2025 compared
+generator families and diffusion emerged as the most promising (valid, label-preserving inputs), but diversity was
+not studied; (2) diffusion TIGs use a fixed prompt, so we study how the two control mechanisms of a diffusion model
+affect diversity: *text conditioning* (LLM descriptor prompts, DP-TIG) and *weight conditioning* (style LoRA
+adapter), as a 2x2 design prompt {fixed, LLM} x adapter {off, on} (`fp`, `dp-paper-nostyle`, `fp-style`, `dp-paper`;
+plus our Fig.-3 `dp`). Message: the adapter raises diversity, prompts do not (and lower it on teddy), at a cost in
+search effort.
+Steps (agreed): 0. write the paper first, no new computing until the first draft exists; 1. LaTeX source unzipped
+to `paper/`, kept out of git (`.git/info/exclude`); new text in blue (`\new{}`), removed text in red strikethrough
+(`\old{}` / `\oldblock{}`), global switch for a clean build; moved material goes to a new appendix file and is
+removed (not struck) at its old place; 2. title / abstract / intro on the storyline above, diversity becomes RQ1;
+3. background + approach: weight-space conditioning subsection, DP-TIG as one of two mechanisms; 4. setup: Table-3
+joint cluster coverage + permutation test + Holm as the diversity metric, Eq. 6 to the appendix; 5. results
+regenerated from our 100-seed runs, four variants; 6. discussion / conclusion / threats (KMeans seed, post hoc test,
+teddy concept weight 0.01, CelebA without adapter, human study scope); 7. appendix: LLM prompt details, Eq. 6,
+per-K coverage, MTurk details, iteration-1 failures, GA implementation details.
+Human validity: option (b), automated proxy (classifier seed validity + CLIP zero-shot label agreement) plus a threat,
+reusing the existing MTurk answers where they apply (pizza prompt+adapter, CelebA). After the first draft: GPU runs
+CIFAR-10 `fp-style` (~14 h) and teddy with concept 1.0 / style 0.3 (~10 h). Still needed from Maryam: style-LoRA
+training data / epochs / trigger.
+
 ## 6. How to check
 
 | What | Where |
