@@ -197,8 +197,8 @@ is higher.
 iterations low 122 vs 75 (p=1e-5), high 21 vs 13 (p=3e-5); teddy validity 94 vs 91% (p=0.59), iterations 52 vs 46
 (p=0.55). So the style LoRA alone reproduces dp-paper's pizza slowdown (120 it) and its teddy validity (93%).
 
-Reading: (a) the style LoRA alone raises joint coverage (higher in 80/80 KMeans-seed comparisons, 4/8 tests
-significant after Holm), the largest effect being pizza low (0.46 -> 0.76, the same size as the original dp-paper
+Reading: (a) the style LoRA alone raises joint coverage (higher in 80/80 KMeans-seed comparisons, 3/8 tests
+significant after Holm (corrected 2026-12-04; was misstated as 4/8)), the largest effect being pizza low (0.46 -> 0.76, the same size as the original dp-paper
 "effect"); (b) once the style LoRA is held fixed, Maryam's DP prompts add nothing on pizza (they are 3 near-template
 prompts, finding 6) and make teddy failures significantly *less* diverse. Note the D values of a group shift between
 comparisons because the clustering is refit on each pair of arms; compare within a table only. Same caveat as before:
@@ -236,6 +236,17 @@ Human validity: option (b), automated proxy (classifier seed validity + CLIP zer
 reusing the existing MTurk answers where they apply (pizza prompt+adapter, CelebA). After the first draft: GPU runs
 CIFAR-10 `fp-style` (~14 h) and teddy with concept 1.0 / style 0.3 (~10 h). Still needed from Maryam: style-LoRA
 training data / epochs / trigger.
+
+**First draft of the revised paper (2026-12-04).** In `paper/` (not in git). Built from the original zip by
+`paper/preview/build.py` (paragraph-level operations, change markup applied mechanically); tables generated from
+`runs/main` by `scripts/paper_tables.py paper`. Previews: `paper/preview/paper_tracked_changes.pdf` (43 pp.) and
+`paper_clean.pdf` (31 pp., `\showchangesfalse`), compiled with `article` + stubs because `elsarticle.cls` and
+`algorithm2e` are not installed here (Overleaf has both; the algorithm is a placeholder in the previews).
+Open items marked in magenta in the PDF: `\tbd{}` (style-LoRA training data, whether Fig. 2 examples used the
+adapter, automated validity proxy) and `\pend` (CIFAR-10 FP+S, CLIP zero-shot proxy, teddy concept-1.0 run).
+Human-study reuse: FP values from the ICST'25 paper (Table III); pizza DP+S and CelebA FP/DP recomputed from the raw
+MTurk answers. Note: the FP human numbers in the extension's old Table 2 do NOT match ICST'25 (e.g. CIFAR-10 FP
+low valid 84.62 vs 60.26, teddy preserved 89.66 vs 49.37); source unknown, question for Maryam.
 
 ## 6. How to check
 
