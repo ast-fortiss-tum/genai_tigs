@@ -906,3 +906,11 @@ Analysis: `scripts/t3_perm.py` with ref fp-style / arm dp-paper and ref fp / arm
 4 tests per feature). Results and reading in WORKLOG section 5: the style LoRA alone reproduces every dp-paper effect;
 with it held fixed, DP prompts add no coverage on pizza and lower it on teddy. A teddy-only run of the same tests
 (2026-12-03, `t3perm_*_teddy_n100.json`) gave identical raw p up to permutation noise.
+
+### (32) 2026-12-04: CLIP zero-shot proxy of label preservation, all configurations, 100 seeds
+`scripts/clip_proxy.py` (CLIP ViT-L/14, classifier-input view, E-cores). Agreement on failures: DP = FP everywhere;
+FP+S < FP on teddy (Holm 0.014 / 0.007); pizza differences n.s. The proxy is more lenient than the human assessors
+(CIFAR-10, teddy, pizza DP+S) and is reported in the paper as a label-preservation proxy only (RQ6, `tab:proxy`).
+`paper_tables.py` now shows runs with fewer than 100 records as pending (a partial CIFAR-10 FP+S run had leaked into
+`tab_variants`; the packaged zip was not affected).
+

@@ -248,6 +248,18 @@ Human-study reuse: FP values from the ICST'25 paper (Table III); pizza DP+S and 
 MTurk answers. Note: the FP human numbers in the extension's old Table 2 do NOT match ICST'25 (e.g. CIFAR-10 FP
 low valid 84.62 vs 60.26, teddy preserved 89.66 vs 49.37); source unknown, question for Maryam.
 
+**CLIP zero-shot proxy of label preservation (2026-12-04).** `scripts/clip_proxy.py` (CPU, E-cores, 22 min): CLIP
+ViT-L/14 (not the B/32 diversity space) on the classifier-input view of each seed and failure image; agree = top-1 of
+10 / 1,000 class names (7 templates) is the expected class, CelebA = attribute-present prompt beats absent. Fisher vs FP,
+Holm per contrast over task x level. Output `runs/main/analysis/clip_proxy_n100.json`, per-image cache in
+`analysis/clip_proxy/`; paper table `tab_proxy.tex` from `paper_tables.py`. Results: seeds 87-100% everywhere; DP vs
+FP never significant (raw p >= 0.07); FP+S vs FP lower on teddy (low 69.1 vs 86.8%, Holm 0.014; high 67.0 vs 86.8%,
+Holm 0.007), pizza n.s.; DP+S vs FP pizza low 86.6 vs 95.8% (raw 0.053). Against the (unpaired, earlier-run) human
+numbers the proxy is lenient: CIFAR-10 FP 78-86% vs 62-69% human, teddy FP 87% vs 49-56%, pizza DP+S 87-88% vs 52-62%;
+close only for pizza FP and CelebA high. Reported as a label-preservation proxy only (not validity), with that caveat.
+Pizza `dp` (DP-F3) produced the same prompt as `dp-paper-nostyle` for all 100 seeds, so the two pizza runs coincide.
+CIFAR-10 FP+S is skipped until its run completes; re-running the script then scores only the new run.
+
 ## 6. How to check
 
 | What | Where |

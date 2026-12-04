@@ -26,8 +26,10 @@ def arm(t, v):
 
 
 def recs(t, a):
+    """First 100 records; [] (shown as pending) while a run is incomplete."""
     f = M / f"{t}_{a}" / "records.jsonl"
-    return [json.loads(l) for l in f.read_text().splitlines() if l.strip()][:100] if a and f.exists() else []
+    r = [json.loads(l) for l in f.read_text().splitlines() if l.strip()][:100] if a and f.exists() else []
+    return r if len(r) == 100 else []
 
 
 def holm(ps):
@@ -185,8 +187,45 @@ for t, name in TASKS:
     L.append(r"\midrule" if t != "celebahq" else r"\bottomrule")
 L += [r"\end{tabular}}", r"\end{table*}"]
 OUT.joinpath("tab_eq6.tex").write_text("\n".join(L) + "\n")
+# ---------------- CLIP zero-shot proxy of label preservation (scripts/clip_proxy.py) ----------------
+f = A / "clip_proxy_n100.json"
+if f.exists():
+    C = json.load(open(f))
+    SUM = C["summary"]
+    PH = {(r["task"], r["a"], r["level"]): r.get("p_holm", r["p"]) for r in C["tests"] if r["b"] == "fp"}
+    PV = ["FP", "DP", "FP+S", "DP+S"]
+    L = [r"\begin{table}[t]",
+         r"\caption{Automated proxy of label preservation (RQ$_6$): \% of seeds and of misclassification-inducing inputs "
+         r"to which zero-shot CLIP ViT-L/14 assigns the expected label (\# agreeing / \# inputs). $^{\dagger}$: different "
+         r"from FP, Fisher's exact test, Holm-adjusted $p<0.05$ within each configuration over the task $\times$ "
+         r"perturbation-step tests. CelebA-HQ: no style adapter.}",
+         r"\label{tab:proxy}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
+         r"\begin{tabular}{ll" + "r" * len(PV) + "}", r"\toprule",
+         r"\textbf{Task} & \textbf{Inputs} & " + " & ".join(r"\textbf{%s}" % v for v in PV) + r" \\", r"\midrule"]
+    for t, name in TASKS:
+        for li, lv in enumerate(("seed", "low", "high")):
+            row = [name if li == 0 else "",
+                   {"seed": "Seeds", "low": r"Low $\delta$", "high": r"High $\delta$"}[lv]]
+            for v in PV:
+                a = arm(t, v)
+                s = SUM.get(t, {}).get(a, {}).get(lv) if a else None
+                if a is None:
+                    row.append("--")
+                elif s is None:
+                    row.append(PEND)
+                else:
+                    c = f"{s['rate']:.1f} ({s['agree']}/{s['n']})"
+                    p = PH.get((t, a, lv), 1.0) if v != "FP" and lv != "seed" else 1.0
+                    row.append(mark(c, p))
+            L.append(" & ".join(row) + r" \\")
+        L.append(r"\midrule" if t != "celebahq" else r"\bottomrule")
+    L += [r"\end{tabular}", r"\end{table}"]
+    OUT.joinpath("tab_proxy.tex").write_text("\n".join(L) + "\n")
+    print("proxy ok")
 # colour hooks for the change-tracked build
-for f in ("tab_variants.tex", "tab_coverage.tex", "tab_coverage_clip.tex", "tab_coverage_full.tex", "tab_eq6.tex"):
+for f in ("tab_variants.tex", "tab_coverage.tex", "tab_coverage_clip.tex", "tab_coverage_full.tex", "tab_eq6.tex",
+          "tab_proxy.tex"):
     q = OUT / f
-    q.write_text(q.read_text().replace("\\centering\\scriptsize", "\\centering\\scriptsize\\newtablecolor"))
+    if q.exists():
+        q.write_text(q.read_text().replace("\\centering\\scriptsize", "\\centering\\scriptsize\\newtablecolor"))
 print("eq6 ok")
