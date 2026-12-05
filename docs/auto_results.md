@@ -1,16 +1,9 @@
-# Auto-generated results (2026-12-04 05:50)
+# Auto-generated results (2026-12-05 06:57)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-02 01:13:49 celebahq dp exit 0 (have 100/100)
-2026-12-02 01:13:49 celebahq dp-paper -> 100 seeds, attempt 1 (have 50)
-2026-12-02 16:44:47 celebahq dp-paper exit 0 (have 100/100)
-2026-12-02 16:46:08 analysis celebahq fp vs dp written
-2026-12-02 16:47:25 analysis celebahq fp vs dp-paper written
-2026-12-02 16:49:17 t3_separate celebahq n100 written
-2026-12-02 16:49:53 div_perm celebahq n100 written
 2026-12-02 16:49:58 phase D pushed
 2026-12-02 16:49:58 QUEUE_WEEKEND DONE
 2026-12-02 17:48:19 queue_fpstyle start
@@ -19,16 +12,23 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-03 03:47:29 fp-style teddy pushed
 2026-12-03 03:47:29 imagenet_pizza fp-style -> 100 seeds, attempt 1 (have 0)
 2026-12-04 05:50:03 imagenet_pizza fp-style exit 0 (have 100/100)
+2026-12-04 05:50:08 fp-style pizza pushed
+2026-12-04 05:50:08 QUEUE_FPSTYLE DONE
+2026-12-04 14:09:59 queue_draft start
+2026-12-04 14:09:59 cifar10 fp-style -> 100 seeds, attempt 1 (have 0)
+2026-12-04 16:37:42 clip_proxy n100 start (E-cores)
+2026-12-04 16:59:32 clip_proxy n100 exit 0
+2026-12-05 06:57:48 cifar10 fp-style exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
 
-| Task | fp | dp | dp-paper | dp-paper-nostyle | fp-style |
-|---|---|---|---|---|---|
-| cifar10 | 100 | 100 | 100 | 100 | 0 |
-| imagenet_pizza | 100 | 100 | 100 | 100 | 100 |
-| imagenet_teddy | 100 | 100 | 100 | 100 | 100 |
-| celebahq | 100 | 100 | 100 | 0 | 0 |
+| Task | fp | dp | dp-paper | dp-paper-nostyle | fp-style | fp-style-c1 |
+|---|---|---|---|---|---|---|
+| cifar10 | 100 | 100 | 100 | 100 | 100 | 0 |
+| imagenet_pizza | 100 | 100 | 100 | 100 | 100 | 0 |
+| imagenet_teddy | 100 | 100 | 100 | 100 | 100 | 0 |
+| celebahq | 100 | 100 | 100 | 0 | 0 | 0 |
 
 ## RQ1-RQ3 (paired: first n seeds common to FP and arm)
 
@@ -39,6 +39,7 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | cifar10 | dp | 100 | 90 / 81 (0.11) | 94 / 91 (0.55) | 69 / 61 (0.38) | 14 / 11 (0.47) |
 | cifar10 | dp-paper | 100 | 90 / 86 (0.51) | 94 / 91 (0.4) | 69 / 54 (0.066) | 14 / 10 (0.18) |
 | cifar10 | dp-paper-nostyle | 100 | 90 / 83 (0.21) | 94 / 90 (0.39) | 69 / 58 (0.27) | 14 / 12 (0.4) |
+| cifar10 | fp-style | 100 | 90 / 95 (0.28) | 94 / 91 (0.41) | 69 / 66 (0.81) | 14 / 14 (0.88) |
 | imagenet_pizza | dp | 100 | 77 / 65 (0.086) | 94 / 97 (0.45) | 75 / 71 (0.75) | 13 / 11 (0.55) |
 | imagenet_pizza | dp-paper | 100 | 77 / 85 (0.21) | 94 / 96 (0.48) | 75 / 120 (5.9e-05) | 13 / 19 (0.0014) |
 | imagenet_pizza | dp-paper-nostyle | 100 | 77 / 65 (0.086) | 94 / 97 (0.45) | 75 / 71 (0.75) | 13 / 11 (0.55) |
