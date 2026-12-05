@@ -93,7 +93,11 @@ def load(f):
     return json.load(open(p))["results"] if p.exists() else []
 
 
-main, fs_fp, dps_fs = load("t3perm_n100.json"), load("t3perm_fpstyle_vs_fp_n100.json"), load("t3perm_dppaper_vs_fpstyle_n100.json")
+main = load("t3perm_n100.json")
+# pizza + teddy computed first (2026-12-04), CIFAR-10 after its fp-style run (2026-12-05); Holm below is over all tasks
+fs_fp = load("t3perm_fpstyle_vs_fp_n100.json") + load("t3perm_fpstyle_vs_fp_cifar10_n100.json")
+dps_fs = load("t3perm_dppaper_vs_fpstyle_n100.json") + load("t3perm_dppaper_vs_fpstyle_cifar10_n100.json")
+c1_fp = load("t3perm_fpstylec1_vs_fp_teddy_n100.json")      # teddy only: style adapter with concept weight 1.0
 CONTRASTS = [  # name, description, list of (task, result)
     ("DP vs FP", "prompt, no adapter",
      [r for r in main if (r["arm"] == "dp-paper-nostyle") or (r["arm"] == "dp-paper" and r["task"] == "celebahq")]),
@@ -101,6 +105,7 @@ CONTRASTS = [  # name, description, list of (task, result)
     ("DP+S vs FP+S", "prompt, with adapter", dps_fs),
     ("DP+S vs FP", "both", [r for r in main if r["arm"] == "dp-paper" and r["task"] != "celebahq"]),
     ("DP-F3 vs FP", "Fig.-3 instruction, no adapter", [r for r in main if r["arm"] == "dp"]),
+    ("FP+S$_{c1}$ vs FP", "adapter, concept weight 1.0", c1_fp),
 ]
 for _, _, R in CONTRASTS:
     for en in ("resnet50", "clip"):
@@ -112,7 +117,7 @@ for _, _, R in CONTRASTS:
 def cell(R, t, lv, en, full=False):
     x = [r for r in R if r["task"] == t and r["level"] == lv and r["feature"] == en]
     if not x:
-        return PEND if t == "cifar10" else "--"
+        return "--"
     r = x[0]
     s = (f"{r['D_fp']:.2f}$\\to${r['D_arm']:.2f}" if full else f"{r['diff']:+.2f}".replace("-0.00", "+0.00"))
     s = (r"\textbf{%s}" % s) if r["ph"] < 0.05 else s
@@ -148,8 +153,8 @@ OUT.joinpath("tab_variants.tex").write_text(variants_table(["FP", "DP", "FP+S", 
 OUT.joinpath("tab_coverage.tex").write_text(cov_table("resnet50", 4, "tab:coverage", cap_c))
 OUT.joinpath("tab_coverage_clip.tex").write_text(cov_table("clip", 4, "tab:coverage_clip", cap_c.replace("ResNet-50", "CLIP ViT-B/32").replace("(RQ$_1$)", "(RQ$_1$, secondary feature space)")))
 OUT.joinpath("tab_coverage_full.tex").write_text(
-    cov_table("resnet50", 5, "tab:coverage_full", r"Joint cluster coverage $D$ of both configurations ($D_{\textit{first}}\to D_{\textit{second}}$, ResNet-50) with raw / Holm-adjusted permutation $p$-values, including the alternative LLM instruction of \autoref{fig:prompt_generation} (DP-F3).", full=True)
-    + cov_table("clip", 5, "tab:coverage_full_clip", r"As \autoref{tab:coverage_full}, CLIP ViT-B/32 features.", full=True))
+    cov_table("resnet50", 6, "tab:coverage_full", r"Joint cluster coverage $D$ of both configurations ($D_{\textit{first}}\to D_{\textit{second}}$, ResNet-50) with raw / Holm-adjusted permutation $p$-values, including the alternative LLM instruction of \autoref{fig:prompt_generation} (DP-F3) and, for teddy bear, the style adapter merged with the concept adapter at weight 1.0 instead of 0.01 (FP+S$_{c1}$).", full=True)
+    + cov_table("clip", 6, "tab:coverage_full_clip", r"As \autoref{tab:coverage_full}, CLIP ViT-B/32 features.", full=True))
 print("ok")
 
 

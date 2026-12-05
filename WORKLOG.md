@@ -260,6 +260,25 @@ close only for pizza FP and CelebA high. Reported as a label-preservation proxy 
 Pizza `dp` (DP-F3) produced the same prompt as `dp-paper-nostyle` for all 100 seeds, so the two pizza runs coincide.
 CIFAR-10 FP+S is skipped until its run completes; re-running the script then scores only the new run.
 
+**Draft queue done (2026-12-05): CIFAR-10 FP+S and teddy FP+S with concept weight 1.0 (`fp-style-c1`), 100 seeds each.**
+Table-3 metric + permutation test (`t3perm_fpstyle_vs_fp_cifar10_n100.json`, `t3perm_dppaper_vs_fpstyle_cifar10_n100.json`,
+`t3perm_fpstylec1_vs_fp_teddy_n100.json`), merged into the paper tables by `paper_tables.py`; Holm per contrast and
+feature now over all task x level tests (FP+S vs FP: 6 tests per feature instead of 4).
+- CIFAR-10 FP+S vs FP: no diversity effect (ResNet -0.01 / -0.02, CLIP +0.01 / +0.03, raw p >= 0.12; coverage at
+  ceiling, ~0.97). Seeds 95 vs 90, effectiveness and iterations n.s.; CLIP proxy 75.6 / 82.1 vs 85.9 / 77.8%, n.s.
+  DP+S vs FP+S on CIFAR-10: n.s. everywhere.
+- **With CIFAR-10 in the Holm family, FP+S vs FP is no longer significant in any test** (was 3/8): pizza low ResNet
+  raw 0.0096 / Holm 0.058, CLIP raw 0.011 / Holm 0.068, teddy high ResNet Holm 0.058. Raw p < 0.05 in 4 of 12 tests,
+  all on pizza and teddy.
+- **Teddy with the concept adapter kept at 1.0 (style 0.3): diversity goes DOWN vs FP** (low: ResNet 0.94 -> 0.82,
+  raw 0.0074 / Holm 0.015; CLIP 0.96 -> 0.88, Holm 0.031; high n.s., -0.03 / -0.02). Label agreement (CLIP proxy)
+  87.4 / 82.8% vs 86.8%, n.s.; seeds 87 vs 91, iterations n.s. So the teddy FP+S diversity gain (and its label loss)
+  came from removing the concept adapter (weight 0.01), not from adding the style adapter. Pizza also lowers the
+  concept weight (0.5) and is not disentangled; CIFAR-10 (0.7) shows no gain.
+- Implication: the draft's headline ("the style adapter, not the prompt, increases diversity") no longer holds as
+  written. Paper tables in `paper/` are regenerated; the paper TEXT and `paper_revised_overleaf.zip` are not yet
+  updated, pending Andrea's decision on the reframing.
+
 ## 6. How to check
 
 | What | Where |

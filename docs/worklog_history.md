@@ -914,3 +914,9 @@ FP+S < FP on teddy (Holm 0.014 / 0.007); pizza differences n.s. The proxy is mor
 `paper_tables.py` now shows runs with fewer than 100 records as pending (a partial CIFAR-10 FP+S run had leaked into
 `tab_variants`; the packaged zip was not affected).
 
+### (33) 2026-12-05: CIFAR-10 FP+S and teddy FP+S concept-1.0 (c1), 100 seeds each
+Queue `queue_draft.sh` done. CIFAR-10: style adapter has no diversity effect (ceiling). With CIFAR-10 added to the Holm
+family, FP+S vs FP is significant in 0/12 tests (pizza low Holm 0.058). Teddy c1 (concept 1.0 + style 0.3) has LOWER
+coverage than FP at the low step (Holm 0.015 ResNet, 0.031 CLIP) and no label loss: the teddy FP+S effect came from
+dropping the concept adapter. Draft headline needs reframing; text not yet updated (WORKLOG section 5).
+
