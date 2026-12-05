@@ -1,12 +1,9 @@
-# Auto-generated results (2026-12-05 06:57)
+# Auto-generated results (2026-12-05 15:41)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-02 16:49:58 phase D pushed
-2026-12-02 16:49:58 QUEUE_WEEKEND DONE
-2026-12-02 17:48:19 queue_fpstyle start
 2026-12-02 17:48:19 imagenet_teddy fp-style -> 100 seeds, attempt 1 (have 0)
 2026-12-03 03:47:25 imagenet_teddy fp-style exit 0 (have 100/100)
 2026-12-03 03:47:29 fp-style teddy pushed
@@ -19,6 +16,9 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-04 16:37:42 clip_proxy n100 start (E-cores)
 2026-12-04 16:59:32 clip_proxy n100 exit 0
 2026-12-05 06:57:48 cifar10 fp-style exit 0 (have 100/100)
+2026-12-05 06:57:54 cifar10 fp-style pushed
+2026-12-05 06:57:54 imagenet_teddy fp-style-c1 -> 100 seeds, attempt 1 (have 0)
+2026-12-05 15:41:39 imagenet_teddy fp-style-c1 exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
@@ -27,7 +27,7 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 |---|---|---|---|---|---|---|
 | cifar10 | 100 | 100 | 100 | 100 | 100 | 0 |
 | imagenet_pizza | 100 | 100 | 100 | 100 | 100 | 0 |
-| imagenet_teddy | 100 | 100 | 100 | 100 | 100 | 0 |
+| imagenet_teddy | 100 | 100 | 100 | 100 | 100 | 100 |
 | celebahq | 100 | 100 | 100 | 0 | 0 | 0 |
 
 ## RQ1-RQ3 (paired: first n seeds common to FP and arm)
@@ -48,6 +48,7 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | imagenet_teddy | dp-paper | 100 | 91 / 93 (0.8) | 100 / 100 (1) | 46 / 36 (0.097) | 6 / 5 (0.095) |
 | imagenet_teddy | dp-paper-nostyle | 100 | 91 / 60 (4e-07) | 100 / 100 (1) | 46 / 36 (0.092) | 6 / 4 (0.21) |
 | imagenet_teddy | fp-style | 100 | 91 / 94 (0.59) | 100 / 100 (1) | 46 / 52 (0.55) | 6 / 5 (0.63) |
+| imagenet_teddy | fp-style-c1 | 100 | 91 / 87 (0.5) | 100 / 100 (1) | 46 / 47 (0.61) | 6 / 7 (0.053) |
 | celebahq | dp | 100 | 98 / 98 (1) | 59 / 63 (0.66) | 112 / 117 (0.79) | 30 / 29 (0.83) |
 | celebahq | dp-paper | 100 | 98 / 97 (1) | 59 / 65 (0.46) | 112 / 116 (0.83) | 30 / 27 (0.54) |
 
