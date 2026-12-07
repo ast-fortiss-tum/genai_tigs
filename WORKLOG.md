@@ -279,6 +279,19 @@ feature now over all task x level tests (FP+S vs FP: 6 tests per feature instead
   written. Paper tables in `paper/` are regenerated; the paper TEXT and `paper_revised_overleaf.zip` are not yet
   updated, pending Andrea's decision on the reframing.
 
+**Decision 2026-12-07 (Andrea): reframe the paper and run the pizza control.** Framing: neither mechanism reliably
+increases diversity; LLM prompts have no effect; the only gains appear where the +S weights weaken the concept adapter
+(pizza 0.5, teddy 0.01), not on CIFAR-10 (0.7); with the concept adapter at full weight the style adapter reduced
+teddy diversity; weakening the concept adapter costs label preservation, so diversity and label preservation pull in
+opposite directions. Paper rewritten accordingly (title "Do Prompts and Adapters Diversify Diffusion-Based Test Input
+Generation for Deep Learning Classifiers?", abstract, intro, design table with control FP+S_c1, RQ1/RQ2/RQ4/RQ6 text,
+threats, discussion section "Diversity Trades Off Against Label Preservation", conclusion, related work); tables gain
+an FP+S_c1 column (pizza pending). Also fixed two first-draft build errors: an original paragraph claiming DP-TIG
+yields more valid seeds was kept instead of struck, and removed summary boxes left empty frames in the clean build.
+Pizza control running: `scripts/queue_pizza_c1.sh`, `configs/imagenet_pizza_fpstyle_c1.yaml` (weights 1.0/0.5),
+started 2026-12-07 15:00 (~26 h). Afterwards: `t3_perm.py 100 runs/main/analysis/t3perm_fpstylec1_vs_fp_pizza_n100.json
+fp fp-style-c1 imagenet_pizza`, `clip_proxy.py 100`, `paper_tables.py paper`, then replace the pizza \pend text.
+
 ## 6. How to check
 
 | What | Where |

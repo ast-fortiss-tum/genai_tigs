@@ -920,3 +920,7 @@ family, FP+S vs FP is significant in 0/12 tests (pizza low Holm 0.058). Teddy c1
 coverage than FP at the low step (Holm 0.015 ResNet, 0.031 CLIP) and no label loss: the teddy FP+S effect came from
 dropping the concept adapter. Draft headline needs reframing; text not yet updated (WORKLOG section 5).
 
+### (34) 2026-12-07: paper reframed (diversity vs label preservation), pizza concept-1.0 control queued
+Andrea chose the reframing. Paper text and tables updated (FP+S_c1 column; pizza pending); two first-draft build errors
+fixed (stale DP-TIG seed claim kept live; empty boxes in the clean build). `queue_pizza_c1.sh` started 15:00.
+
