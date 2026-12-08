@@ -1,24 +1,24 @@
-# Auto-generated results (2026-12-05 15:41)
+# Auto-generated results (2026-12-08 03:50)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-02 17:48:19 imagenet_teddy fp-style -> 100 seeds, attempt 1 (have 0)
-2026-12-03 03:47:25 imagenet_teddy fp-style exit 0 (have 100/100)
-2026-12-03 03:47:29 fp-style teddy pushed
-2026-12-03 03:47:29 imagenet_pizza fp-style -> 100 seeds, attempt 1 (have 0)
-2026-12-04 05:50:03 imagenet_pizza fp-style exit 0 (have 100/100)
-2026-12-04 05:50:08 fp-style pizza pushed
-2026-12-04 05:50:08 QUEUE_FPSTYLE DONE
-2026-12-04 14:09:59 queue_draft start
-2026-12-04 14:09:59 cifar10 fp-style -> 100 seeds, attempt 1 (have 0)
-2026-12-04 16:37:42 clip_proxy n100 start (E-cores)
 2026-12-04 16:59:32 clip_proxy n100 exit 0
 2026-12-05 06:57:48 cifar10 fp-style exit 0 (have 100/100)
 2026-12-05 06:57:54 cifar10 fp-style pushed
 2026-12-05 06:57:54 imagenet_teddy fp-style-c1 -> 100 seeds, attempt 1 (have 0)
 2026-12-05 15:41:39 imagenet_teddy fp-style-c1 exit 0 (have 100/100)
+2026-12-05 15:41:45 teddy fp-style-c1 pushed
+2026-12-05 15:41:45 QUEUE_DRAFT DONE
+2026-12-05 15:45:34 post-draft analyses start (E-cores)
+2026-12-05 15:46:54 t3perm fpstyle vs fp cifar10 exit 0
+2026-12-05 15:48:15 t3perm dppaper vs fpstyle cifar10 exit 0
+2026-12-05 15:49:36 t3perm fpstyle-c1 vs fp teddy exit 0
+2026-12-05 15:52:19 clip_proxy n100 rerun exit 0
+2026-12-07 15:00:36 queue_pizza_c1 start
+2026-12-07 15:00:36 imagenet_pizza fp-style-c1 -> 100 seeds, attempt 1 (have 0)
+2026-12-08 03:50:03 imagenet_pizza fp-style-c1 exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
@@ -26,7 +26,7 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 | Task | fp | dp | dp-paper | dp-paper-nostyle | fp-style | fp-style-c1 |
 |---|---|---|---|---|---|---|
 | cifar10 | 100 | 100 | 100 | 100 | 100 | 0 |
-| imagenet_pizza | 100 | 100 | 100 | 100 | 100 | 0 |
+| imagenet_pizza | 100 | 100 | 100 | 100 | 100 | 100 |
 | imagenet_teddy | 100 | 100 | 100 | 100 | 100 | 100 |
 | celebahq | 100 | 100 | 100 | 0 | 0 | 0 |
 
@@ -44,6 +44,7 @@ validity = seed_ok %, Fisher p; eff = % of valid seeds with a failure (low level
 | imagenet_pizza | dp-paper | 100 | 77 / 85 (0.21) | 94 / 96 (0.48) | 75 / 120 (5.9e-05) | 13 / 19 (0.0014) |
 | imagenet_pizza | dp-paper-nostyle | 100 | 77 / 65 (0.086) | 94 / 97 (0.45) | 75 / 71 (0.75) | 13 / 11 (0.55) |
 | imagenet_pizza | fp-style | 100 | 77 / 92 (0.0056) | 94 / 91 (0.77) | 75 / 122 (1.3e-05) | 13 / 21 (2.5e-05) |
+| imagenet_pizza | fp-style-c1 | 100 | 77 / 74 (0.74) | 94 / 97 (0.44) | 75 / 77 (0.5) | 13 / 13 (0.54) |
 | imagenet_teddy | dp | 100 | 91 / 57 (4.3e-08) | 100 / 100 (1) | 46 / 32 (0.053) | 6 / 4 (0.15) |
 | imagenet_teddy | dp-paper | 100 | 91 / 93 (0.8) | 100 / 100 (1) | 46 / 36 (0.097) | 6 / 5 (0.095) |
 | imagenet_teddy | dp-paper-nostyle | 100 | 91 / 60 (4e-07) | 100 / 100 (1) | 46 / 36 (0.092) | 6 / 4 (0.21) |
