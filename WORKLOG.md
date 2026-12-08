@@ -41,7 +41,7 @@ result; "entry (n)") is in [docs/worklog_history.md](docs/worklog_history.md).
 - GA: population 25, 10 best kept, max 250 iterations; perturbation = latent range / 10^4 (low) or / 10^3 (high),
   x2; fitness = raw-logit margin; step x2 on stall; latents clamped. (Paper text: x1 and softmax, finding 5.)
 - Concept LoRAs and the CIFAR-10 classifier are byte-identical to Maryam's. CelebA: her LoRA, our ResNet-50
-  classifier (agrees with hers on our seeds), our GA (hers needs a `celeb_sd_params` file not in her repo).
+  classifier (agrees with hers on our seeds), our GA (= paper Alg. 1; her CelebA code uses the same step sizes, `celeb_sd_params.py`, but x0.75 on stall, no clamp).
 
 **Statistics.** RQ1 / RQ2 Fisher exact; RQ3 Mann-Whitney U on iterations of searches that found a failure.
 **RQ6 primary: the paper's Table-3 metric** (Maryam's `compute_diversity_*.py`; chosen as the RQ6 metric on
@@ -138,8 +138,11 @@ pipeline is deterministic.
 7. **Iteration-1 failures.** The first mutant generation is often already misclassified in every arm (~20-35% of
    CIFAR-10 searches, up to ~50% at the ImageNet high level), because mutants use guidance 1.4 and seeds 3.5. This
    lowers mean iterations for all arms; it should be reported or excluded.
-8. **CelebA FP does not match Table 2** (low-level effectiveness 59% vs 18-25%; ~112 vs 18 iterations), most likely
-   the GA differences above; not resolvable without `celeb_sd_params`.
+8. **CelebA FP does not match Table 2** (low-level effectiveness 59% vs 18-25%; ~112 vs 18 iterations). Resolved
+   2026-12-08: `celeb_sd_params.py` (now upstream) gives step sizes equal to ours (init/mutation 2 x range/10^k =
+   0.00220 vs our 0.00218, high 0.0220 vs 0.0218; `LOW_SIZE` is overwritten by the init step after the first
+   generation; bounds unused since her clamp is commented out). The difference is her stall policy: step x0.75 on
+   stall (ours and the paper's Alg. 1: x2), so stalled searches freeze (fewer failures, found early).
 9. Minor: `documentation/sd_ft_train_param_settings.md` gives the teddy trigger as `1teddy_toy`; the LoRA was trained
    with `1toy_bear` (all reported results use the correct one).
 
@@ -213,7 +216,8 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
 1. Questions for Maryam: were the style LoRAs used in the DP runs on purpose? Which script / spreadsheet produced
    Table 2's validity and label-preservation columns? Can she share the missing MTurk answers (CIFAR-10, teddy, pizza
    FP)?
-2. CelebA FP does not match Table 2 without her `celeb_sd_params` file (finding 8).
+2. ~~CelebA FP does not match Table 2 without her `celeb_sd_params` file~~ explained 2026-12-08 (finding 8): her CelebA
+   code shrinks the step on stall, against the paper's Alg. 1; our step sizes match hers.
 3. Optional: does FP vs DP hold with a modern generator (SD 3.5 Medium / Flux-schnell)? ~2-4 GPU-days.
 
 **Decision 2026-12-04 (Andrea): option 2, paper revision plan.** Storyline: (1) Maryam et al. ICST 2025 compared

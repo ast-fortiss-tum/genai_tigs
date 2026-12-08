@@ -929,3 +929,10 @@ fixed (stale DP-TIG seed claim kept live; empty boxes in the clean build). `queu
 Pizza c1 vs FP: coverage +0.23 CLIP low (Holm 0.044), -0.20 ResNet high (Holm 0.028), others n.s.; seeds, effectiveness,
 iterations and CLIP label agreement = FP. The style adapter alone has no consistent diversity effect; the pizza seed
 gain and slowdown of FP+S come from the reduced concept weight. Paper pending items for pizza replaced.
+
+### (36) 2026-12-08: Maryam's `celeb_sd_params.py` received (finding 8 explained)
+Step sizes equal ours within 1.2% (range from 1000 N(0,1) latents, init 2 x range/10^4 or /10^3; mutation step resets
+to the init step after every improvement, so `LOW_SIZE`/`HIGH_SIZE` are never used; bounds unused because her clamp is
+commented out). The CelebA mismatch with Table 2 comes from her stall policy (x0.75 instead of the paper's x2), which
+freezes stalled searches: fewer failures at the low step, found in few iterations. Our runs follow the paper's Alg. 1;
+no rerun needed for the revision's within-study comparisons.

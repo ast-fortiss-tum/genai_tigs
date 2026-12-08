@@ -1,6 +1,7 @@
 # CelebA-HQ (paper Sec. 3, 4.2, 5.2). Since 2026-11-24: Maryam's LoRA + her prompts (WORKLOG (16)/(17)). Classifier:
 # still our replication (hers, weights/classifiers/celeba_maryam/, agrees on our seeds; Andrea chose the LoRA only).
-# GA: ours (clamp, x2 on stall); hers had no clamp, x0.75 on stall and celeb_sd_params (not shared) bounds/deltas.
+# GA: ours (clamp, x2 on stall, = paper Alg. 1); hers: no clamp, x0.75 on stall, same step sizes (celeb_sd_params.py,
+# upstream since 2026-12: init/mutation 0.00220 low, 0.0220 high vs our 0.00218 / 0.0218; its bounds are unused).
 name: celebahq
 sd:
   base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
