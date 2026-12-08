@@ -21,6 +21,8 @@ class GAParams:
     pop_size: int = 25
     best_left: int = 10                # tshdBest
     max_iter: int = 250                # N
+    stall_factor: float = 2.0          # step multiplier when the best fitness stalled (paper Alg. 1: 2; Maryam's CelebA code: 0.75)
+    clamp: bool = True                 # clamp latents to bounds (paper Alg. 1; Maryam's CelebA code: no clamp)
 
 
 @dataclass
@@ -71,7 +73,7 @@ def run_search(seed_latent: torch.Tensor, evaluate: Evaluate, params: GAParams,
             return SearchResult(True, it + 1, best[0], best[1], best[2])
 
         # adaptive mutation extent: widen when the best fitness stalled, else reset
-        delta = delta * 2 if now_best == prev_best else params.delta
+        delta = delta * params.stall_factor if now_best == prev_best else params.delta
         prev_best = now_best
 
         parents = [pop[i] for i in np.argsort(fit)[: params.best_left]]
@@ -85,7 +87,9 @@ def run_search(seed_latent: torch.Tensor, evaluate: Evaluate, params: GAParams,
             child = child + delta * _noise(child.shape, dt, dev, gen) * diffs
             offspring.append(child)
 
-        pop = [torch.clamp(z, min=lo, max=hi) for z in parents + offspring]
+        pop = parents + offspring
+        if params.clamp:
+            pop = [torch.clamp(z, min=lo, max=hi) for z in pop]
 
     assert best is not None
     return SearchResult(False, params.max_iter, best[0], best[1], best[2])

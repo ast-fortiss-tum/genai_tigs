@@ -65,7 +65,8 @@ def run_task(cfg: TaskConfig, provider: PromptProvider, gen, clf, out_dir: Path,
 
             for lv in levels:
                 params = GAParams(delta=cfg.delta(lv), bounds=cfg.bounds, pop_size=s["pop_size"],
-                                  best_left=s["best_left"], max_iter=s["max_iter"])
+                                  best_left=s["best_left"], max_iter=s["max_iter"],
+                                  stall_factor=float(s.get("stall_factor", 2.0)), clamp=bool(s.get("clamp", True)))
                 res = run_search(z0, evaluate, params, seed=cfg.base_seed + n)
                 img, sc = res.best_payload
                 pred = int(np.argmax(sc))

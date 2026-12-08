@@ -218,6 +218,13 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    FP)?
 2. ~~CelebA FP does not match Table 2 without her `celeb_sd_params` file~~ explained 2026-12-08 (finding 8): her CelebA
    code shrinks the step on stall, against the paper's Alg. 1; our step sizes match hers.
+   Check run started 2026-12-08 14:25 (not for the paper): `scripts/queue_celeba_maryamga.sh`, CelebA FP, 30 seeds,
+   `configs/celebahq_maryamga.yaml` (her bounds/steps, `stall_factor: 0.75`, `clamp: false`; new GA options, defaults
+   = Alg. 1), output `runs/main/celebahq_fp-maryamga`. Compare with Table 2 CelebA FP and our first 30 FP seeds.
+4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
+   style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
+   threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
+   the deadline.
 3. Optional: does FP vs DP hold with a modern generator (SD 3.5 Medium / Flux-schnell)? ~2-4 GPU-days.
 
 **Decision 2026-12-04 (Andrea): option 2, paper revision plan.** Storyline: (1) Maryam et al. ICST 2025 compared
