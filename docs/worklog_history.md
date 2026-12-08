@@ -924,3 +924,8 @@ dropping the concept adapter. Draft headline needs reframing; text not yet updat
 Andrea chose the reframing. Paper text and tables updated (FP+S_c1 column; pizza pending); two first-draft build errors
 fixed (stale DP-TIG seed claim kept live; empty boxes in the clean build). `queue_pizza_c1.sh` started 15:00.
 
+
+### (35) 2026-12-08: pizza concept-1.0 (c1) control, 100 seeds
+Pizza c1 vs FP: coverage +0.23 CLIP low (Holm 0.044), -0.20 ResNet high (Holm 0.028), others n.s.; seeds, effectiveness,
+iterations and CLIP label agreement = FP. The style adapter alone has no consistent diversity effect; the pizza seed
+gain and slowdown of FP+S come from the reduced concept weight. Paper pending items for pizza replaced.

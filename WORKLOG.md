@@ -292,6 +292,15 @@ Pizza control running: `scripts/queue_pizza_c1.sh`, `configs/imagenet_pizza_fpst
 started 2026-12-07 15:00 (~26 h). Afterwards: `t3_perm.py 100 runs/main/analysis/t3perm_fpstylec1_vs_fp_pizza_n100.json
 fp fp-style-c1 imagenet_pizza`, `clip_proxy.py 100`, `paper_tables.py paper`, then replace the pizza \pend text.
 
+**Pizza control done (2026-12-08, run took 12.8 h).** Pizza FP+S_c1 (concept 1.0, style 0.5) vs FP, 100 seeds:
+coverage low +0.07 ResNet (Holm 0.34) / +0.23 CLIP (Holm 0.044), high -0.20 ResNet (Holm 0.028) / -0.08 CLIP (Holm 0.24)
+(Holm over teddy+pizza x low/high; teddy c1 low becomes Holm 0.028 / 0.046). Seeds 74 vs 77 (p=0.74), effectiveness and
+iterations = FP (81/13 vs 86/13), so the extra valid seeds (92%) and the ~50% slowdown of pizza FP+S come from the
+reduced concept weight. CLIP proxy: c1 87.5/94.6% vs FP 95.8/88.3% (n.s.). Reading: separated from the concept weight,
+the style adapter has no consistent diversity effect (teddy: lower; pizza: higher at low step in CLIP, lower at high
+step in ResNet). Paper updated (abstract, intro, RQ1/RQ2/RQ4/RQ6, threats, discussion, conclusion); no \pend left.
+`clip_proxy.py` now maps FP+S_c1 for both ImageNet tasks.
+
 ## 6. How to check
 
 | What | Where |

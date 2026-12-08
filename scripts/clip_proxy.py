@@ -46,7 +46,7 @@ CELEBA = {5: ("a photo of a person with bangs.", "a photo of a person with a fri
 def arm_of(t, v):
     if t == "celebahq":
         return {"FP": "fp", "DP": "dp-paper", "DP-F3": "dp"}.get(v)
-    if v == "FP+S(c1)" and t != "imagenet_teddy":
+    if v == "FP+S(c1)" and not t.startswith("imagenet"):
         return None
     return VAR[v]
 
