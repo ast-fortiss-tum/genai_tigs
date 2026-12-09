@@ -1,14 +1,9 @@
-# Auto-generated results (2026-12-09 06:07)
+# Auto-generated results (2026-12-09 15:43)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-05 15:41:45 teddy fp-style-c1 pushed
-2026-12-05 15:41:45 QUEUE_DRAFT DONE
-2026-12-05 15:45:34 post-draft analyses start (E-cores)
-2026-12-05 15:46:54 t3perm fpstyle vs fp cifar10 exit 0
-2026-12-05 15:48:15 t3perm dppaper vs fpstyle cifar10 exit 0
 2026-12-05 15:49:36 t3perm fpstyle-c1 vs fp teddy exit 0
 2026-12-05 15:52:19 clip_proxy n100 rerun exit 0
 2026-12-07 15:00:36 queue_pizza_c1 start
@@ -19,6 +14,11 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-08 14:25:18 queue_celeba_maryamga start
 2026-12-08 14:25:18 celebahq fp-maryamga -> 30 seeds, attempt 1 (have 0)
 2026-12-09 06:07:07 celebahq fp-maryamga exit 0 (have 30/30)
+2026-12-09 06:07:12 celebahq fp-maryamga pushed
+2026-12-09 06:07:12 QUEUE_CELEBA_MARYAMGA DONE
+2026-12-09 09:15:23 queue_clow start
+2026-12-09 09:15:23 imagenet_teddy fp-clow -> 100 seeds, attempt 1 (have 0)
+2026-12-09 15:43:44 imagenet_teddy fp-clow exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
