@@ -221,6 +221,10 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    Check run started 2026-12-08 14:25 (not for the paper): `scripts/queue_celeba_maryamga.sh`, CelebA FP, 30 seeds,
    `configs/celebahq_maryamga.yaml` (her bounds/steps, `stall_factor: 0.75`, `clamp: false`; new GA options, defaults
    = Alg. 1), output `runs/main/celebahq_fp-maryamga`. Compare with Table 2 CelebA FP and our first 30 FP seeds.
+   Result (done 2026-12-09 06:07, 15.7 h): her GA finds a low-step failure for 4/30 seeds (13%; Table 2: 18-25%) vs
+   ours 17/30 (57%), Fisher p=0.0009; high step 22/30 vs 30/30 (p=0.005). Effectiveness gap explained. Iterations of
+   the failures are NOT reproduced: her GA 56 (low, n=4: 1/64/66/92) and 70 (high) vs Table 2 ~18; ours 126 / 35.
+   The ~18 iterations of Table 2 remain unexplained (different counting or code version?).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after

@@ -936,3 +936,7 @@ to the init step after every improvement, so `LOW_SIZE`/`HIGH_SIZE` are never us
 commented out). The CelebA mismatch with Table 2 comes from her stall policy (x0.75 instead of the paper's x2), which
 freezes stalled searches: fewer failures at the low step, found in few iterations. Our runs follow the paper's Alg. 1;
 no rerun needed for the revision's within-study comparisons.
+
+### (37) 2026-12-09: CelebA check run with Maryam's CelebA GA (30 seeds)
+x0.75 on stall + no clamp + her steps: low-step effectiveness 13% (Table 2: 18-25%; ours 57%, p=0.0009), high 73%
+(ours 100%). Explains the effectiveness mismatch; Table 2's ~18 iterations are not reproduced (56 / 70). Not in the paper.
