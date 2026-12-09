@@ -38,6 +38,9 @@ class SDGenerator:
             pipe.load_lora_weights(str(resolve_weight(sd_cfg["lora"])), adapter_name="concept")
             pipe.load_lora_weights(str(resolve_weight(sd_cfg["style_lora"])), adapter_name="style")
             pipe.set_adapters(["concept", "style"], adapter_weights=list(sd_cfg["adapter_weights"]))
+        elif sd_cfg.get("adapter_weights"):   # concept adapter alone at a reduced weight (control, WORKLOG 2026-12-09)
+            pipe.load_lora_weights(str(resolve_weight(sd_cfg["lora"])), adapter_name="concept")
+            pipe.set_adapters(["concept"], adapter_weights=list(sd_cfg["adapter_weights"]))
         else:
             pipe.load_lora_weights(str(resolve_weight(sd_cfg["lora"])))
         pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)

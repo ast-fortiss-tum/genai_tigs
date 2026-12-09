@@ -225,6 +225,11 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    ours 17/30 (57%), Fisher p=0.0009; high step 22/30 vs 30/30 (p=0.005). Effectiveness gap explained. Iterations of
    the failures are NOT reproduced: her GA 56 (low, n=4: 1/64/66/92) and 70 (high) vs Table 2 ~18; ours 126 / 35.
    The ~18 iterations of Table 2 remain unexplained (different counting or code version?).
+5. **Concept-weight control without style (started 2026-12-09 09:15, ~26 h, after the deadline's paper freeze):**
+   `scripts/queue_clow.sh`, FP with the concept LoRA alone at its +S weight (teddy 0.01, then pizza 0.5),
+   `configs/imagenet_{teddy,pizza}_fp_clow.yaml`, arm `fp-clow`. Completes concept weight {full, reduced} x style
+   {off, on}: fp, fp-clow, fp-style-c1, fp-style. Tests the paper's claim that the diversity gain comes from weakening
+   the concept adapter. Afterwards: `t3_perm.py` fp vs fp-clow and fp-clow vs fp-style, `clip_proxy.py` (add the arm).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
