@@ -290,6 +290,8 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    `scripts/modern_smoke.py` (stage 0: seed validity on 100 latents, timing, contact sheets),
    `scripts/queue_modern.sh`; output `runs/modern/`. Models gated on HF (Andrea accepted the licences and logged in).
    The concept-weight sweep (item 6) was stopped after 0 seeds and resumes after the pilot (weekend).
+   Speed: FLUX 18 s per 25-image iteration (~4x SD 1.5), ~20 min per teddy seed; high step needs 18-31 iterations
+   (SD 1.5: 6). Andrea 2026-12-10 16:35: keep 10 seeds for both models although the pilot takes ~2 days.
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
