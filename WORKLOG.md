@@ -292,6 +292,9 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    The concept-weight sweep (item 6) was stopped after 0 seeds and resumes after the pilot (weekend).
    Speed: FLUX 18 s per 25-image iteration (~4x SD 1.5), ~20 min per teddy seed; high step needs 18-31 iterations
    (SD 1.5: 6). Andrea 2026-12-10 16:35: keep 10 seeds for both models although the pilot takes ~2 days.
+   Order changed 2026-12-10 17:07 (Andrea): `scripts/queue_flux_sweep_sd35.sh` runs the rest of the FLUX pilot, then
+   the concept-weight sweep (`queue_cw.sh`, item 6), then the SD 3.5 pilot (`queue_modern.sh` now takes
+   `MODELS=flux|sd35`). The teddy FLUX FP run in progress was detached from the old queue and finishes on its own.
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
