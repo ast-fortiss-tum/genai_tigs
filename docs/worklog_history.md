@@ -948,3 +948,12 @@ agreement drops on teddy as with FP+S. Confirms the paper's central claim: diver
 concept weight; the style adds nothing. Caveat: on pizza, fp-clow explains only part of FP+S's seed gain (85 vs 92 vs
 77) and slowdown (95 vs 122 vs 75 low-step iterations); RQ4 wording to be refined after submission.
 
+### (39) 2026-12-10: paper de-emphasises the LLM (Vincenzo), submission files updated
+Framing: the prompt is one of two mechanisms that *deliver* variation (text vs weights); the LLM only writes the prompts.
+Edited from Andrea's Overleaf export (`paper/overleaf_latest.zip` -> `paper/ol/`, originals in `paper/ol_orig/`, changed
+files in `paper/ol_changed.zip`): abstract, introduction, background (LLM subsection hidden), approach (DP condensed,
+"Varied prompt"), results (new RQ1 paragraph "How much of the prompt reaches the images" = CLIP descriptor test and
+seed-image coverage of WORKLOG item 8; external-validity threat on the limited delivered variation), discussion 7.1,
+conclusion, cover letter, highlights. Title kept as Andrea's: "Investigating Diversity Mechanisms in Diffusion-Based
+Test Input Generation". Paper stays out of git.
+
