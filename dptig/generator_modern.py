@@ -45,7 +45,11 @@ class ModernGenerator:
             pipe.transformer.to(device)
         else:
             raise ValueError(f"unknown sd.kind {self.kind!r}")
-        pipe.vae.to(device)          # text encoders stay on the CPU; pipe.device follows the VAE (first module)
+        pipe.vae.to(device)          # text encoders stay on the CPU
+        # diffusers derives the execution device from the first module of an unordered set of component names, which
+        # can be a text encoder on the CPU: pin it to the GPU (dynamic subclass; a property cannot be set per instance)
+        cls = type(pipe)
+        pipe.__class__ = type(cls.__name__ + "OnDevice", (cls,), {"_execution_device": property(lambda _s: device)})
         pipe.set_progress_bar_config(disable=True)
         self.pipe = pipe
 
@@ -57,16 +61,30 @@ class ModernGenerator:
     # ---- prompts ------------------------------------------------------------------------------------------------
     @torch.inference_mode()
     def _embed(self, prompt: str):
+        """Encode once per prompt. The text encoders live on the CPU and are moved to the GPU only for encoding
+        (T5-XXL in bf16 on the CPU runs single-threaded: ~1 h per prompt). SD 3.5's bf16 transformer (16 GB) does
+        not fit next to T5 (9.5 GB), so it is moved out meanwhile; FLUX's nf4 transformer (7 GB) stays."""
         if prompt not in self._emb:
             p = self.pipe
+            tes = [m for m in (p.text_encoder, p.text_encoder_2, getattr(p, "text_encoder_3", None)) if m is not None]
+            if self.kind == "sd35-turbo":
+                p.transformer.to("cpu")
+            torch.cuda.empty_cache()      # the cache left by a 25-image batch (~6 GB) must go before T5 moves in
+            for m in tes:
+                m.to(self.device)
             if self.kind == "flux-schnell":
-                pe, pooled, _ = p.encode_prompt(prompt=prompt, prompt_2=None, device=torch.device("cpu"),
+                pe, pooled, _ = p.encode_prompt(prompt=prompt, prompt_2=None, device=self.device,
                                                 num_images_per_prompt=1, max_sequence_length=256)
             else:
                 pe, _, pooled, _ = p.encode_prompt(prompt=prompt, prompt_2=None, prompt_3=None,
-                                                   device=torch.device("cpu"), num_images_per_prompt=1,
+                                                   device=self.device, num_images_per_prompt=1,
                                                    do_classifier_free_guidance=False, max_sequence_length=256)
-            self._emb[prompt] = (pe.to(self.device, self.dtype), pooled.to(self.device, self.dtype))
+            self._emb[prompt] = (pe.to(self.device, self.dtype).clone(), pooled.to(self.device, self.dtype).clone())
+            for m in tes:
+                m.to("cpu")
+            if self.kind == "sd35-turbo":
+                p.transformer.to(self.device)
+            torch.cuda.empty_cache()
         return self._emb[prompt]
 
     # ---- generation ---------------------------------------------------------------------------------------------

@@ -10,6 +10,7 @@ HF=$HOME/miniforge3/envs/dptig-modern/bin/huggingface-cli
 PIN=${PIN:-"taskset -c 16-31"}
 M=runs/modern; mkdir -p $M
 N=${N:-10}
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # T5 moves on/off the GPU per new prompt
 log() { echo "$(date '+%F %T') $*" | tee -a $M/status.log; }
 count() { cat "$1/records.jsonl" 2>/dev/null | wc -l; }
 run() {  # run <task> <model> <arm>
@@ -37,5 +38,5 @@ model_block() {  # model_block <model> <repo> <exclude...>
 }
 log "queue_modern start"
 model_block flux black-forest-labs/FLUX.1-schnell "flux1-schnell.safetensors" "ae.safetensors" "*.png" "*.jpg"
-model_block sd35 stabilityai/stable-diffusion-3.5-large-turbo "sd3.5_large_turbo.safetensors" "text_encoders/*" "*.png" "*.jpg"
+model_block sd35 stabilityai/stable-diffusion-3.5-large-turbo "sd3.5_large_turbo.safetensors" "text_encoders/*" "*.png" "*.jpg" "*.fp16*"
 log "QUEUE_MODERN DONE"
