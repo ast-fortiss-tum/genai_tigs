@@ -1,0 +1,29 @@
+# Modern-DM pilot (WORKLOG 2026-12-10): imagenet_teddy on sd35-turbo, no concept adapter (none exists for this model), plain
+# fixed prompt; DP = our LLM prompts (prompts/imagenet_teddy_dp.jsonl, --method dp). Search, classifier, bounds and steps
+# unchanged. Run in the dptig-modern env.
+name: imagenet_teddy
+sd:
+  kind: sd35-turbo
+  base_model: stabilityai/stable-diffusion-3.5-large-turbo
+  size: 512
+  steps: 4               # guidance-distilled; one setting for seeds and mutants
+  batch_chunk: 25
+classifier: {kind: imagenet_vgg19bn}   # torchvision pretrained weights
+fitness: logit_margin
+search:
+  pop_size: 25
+  best_left: 10          # tshdBest
+  max_iter: 250
+  bounds: [-5.3243408203125, 5.55196666717529]   # latent min/max from evaluation_results/mutation_extent_ranges (legacy values)
+  delta_divisor: {low: 10000, high: 1000}   # delta = (max-min)/divisor  (paper Sec. 5.5)
+  delta_scale: 2.0       # Phase 1 grid (WORKLOG 2026-11-17 (6)): legacy 2x matches Table 2; paper Alg.1 says 1.0
+llm:                     # DP-TIG prompt generation (paper Sec. 5.4.1)
+  model: llm/Llama-3-8B-Instruct-32k-v0.1.Q4_K_M.gguf   # under weights/
+  temperature: 0.5
+  top_p: 0.95
+  max_words: 12
+  max_retries: 5
+num_seeds: 100
+base_seed: 0
+classes:
+  - {label: 850, name: teddy bear, fixed_prompt: "A photo of a teddy bear", descriptors: [bed, table, chair], template_phrases: {bed: "on a bed", table: "on a table", chair: "on a chair"}}

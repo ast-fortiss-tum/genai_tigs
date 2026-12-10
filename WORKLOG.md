@@ -281,6 +281,15 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    tried? Fix options: (i) validate seeds at the mutation guidance (cheapest; removes the artifact); (ii) report
    iteration-1 failures separately; (iii) one guidance for seeds and mutants (changes search difficulty, rerun).
    The modern-DM pilot avoids it by design (guidance-distilled models, one setting for seeds and mutants).
+9. **Modern-DM pilot (started 2026-12-10 ~13:15; Andrea: newer DMs take precedence over the sweep):**
+   FLUX.1-schnell (12B, nf4) and SD 3.5 Large Turbo (8B, bf16), both 4-step guidance-distilled (one setting for seeds
+   and mutants), 512 px, no concept adapter (none exists), plain fixed prompt "A photo of a teddy bear / a pizza";
+   DP = our varied LLM prompts (`prompts/<task>_dp.jsonl`, `--method dp`). Teddy and pizza, 10 seeds per arm; search,
+   classifier, bounds and steps unchanged. Env `dptig-modern` (torch 2.5.1, diffusers 0.32.2, bitsandbytes);
+   `dptig/generator_modern.py` (text encoders on CPU, prompt embeddings cached), `configs/modern/`,
+   `scripts/modern_smoke.py` (stage 0: seed validity on 100 latents, timing, contact sheets),
+   `scripts/queue_modern.sh`; output `runs/modern/`. Models gated on HF (Andrea accepted the licences and logged in).
+   The concept-weight sweep (item 6) was stopped after 0 seeds and resumes after the pilot (weekend).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after

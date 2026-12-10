@@ -32,7 +32,12 @@ def main(argv=None):
     provider = make_provider(a.method, cfg, pg)
     device = pick_device()
     clf = load_classifier(cfg.classifier, device)
-    gen = SDGenerator(cfg.sd_for(a.method), device)
+    sd = cfg.sd_for(a.method)
+    if sd.get("kind"):          # newer diffusion models (modern-DM pilot, dptig-modern env)
+        from .generator_modern import ModernGenerator
+        gen = ModernGenerator(sd, device)
+    else:
+        gen = SDGenerator(sd, device)
     run_task(cfg, provider, gen, clf, Path(a.out), a.levels, a.num_seeds)
 
 
