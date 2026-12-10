@@ -300,7 +300,7 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    fp-clow (all n.s.), seeds/iterations, CLIP proxy; (b) run CIFAR-10 fp-clow (concept 0.7, no style) so the control
    covers all tasks with a style adapter. Submitted paper (2026-12-10): LoRA framing, LLM only as prompt delivery,
    ResNet-50 only in the main text (CLIP coverage in the supplementary), p-values reported uncorrected in the main text
-   (Holm-adjusted values remain in the supplementary tables `tab_coverage_full`).
+   and in the supplementary material (Holm-adjusted values removed everywhere, Andrea).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
