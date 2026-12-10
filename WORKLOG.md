@@ -254,16 +254,33 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    GA bounds/steps per model; Andrea wants it run, design to be fixed first. (b) Diversity as an explicit search
    objective (reward failures in uncovered feature-space regions under a label-preservation constraint). (c)
    Unconstrained LLM prompts (lee2025enhancing). (b) and (c) need more discussion before any run.
-8. **Guidance 3.5 (seeds) vs 1.4 (mutants), checked 2026-12-10 (Andrea's question: is it why prompts have no
-   effect?).** (a) Not the cause of the null prompt effect: the SEED images (3.5) of DP are not more diverse than FP's
-   either (coverage diff -0.06..+0.05, all p>=0.07; cifar10, pizza, teddy, celebahq; scratch copy of t3_perm on
-   seeds/). (b) The descriptor is only partly expressed even at 3.5 and fades a little at 1.4: CLIP recovers the DP
-   descriptor (3-way) in 58% / 48% / 54% of seeds (teddy / pizza / cifar10; FP control 20-37%) and 47-53% / 33-42% /
-   43-45% of failures. (c) NEW validity issue: re-rendering the unperturbed seed latent at 1.4 already flips the
-   class for 22% (teddy FP), 9% (pizza FP), 37% (teddy DP) of valid seeds; these are almost all the iteration-1
-   failures (low step 20/21, 7/9, 22/23). 10-50% of all failures per arm are found at iteration 1. So part of the
-   "failures" come from the guidance switch, not the search. Paper: candidate threats sentence (Andrea to decide).
-   Modern-DM pilot: guidance-distilled models use one setting for seeds and mutants, so (c) disappears there.
+8. **Guidance switch 3.5 -> 1.4: note for Vincenzo (2026-12-10).** Continues finding 7 (section 4).
+   *What.* All of Maryam's generators, including the ICST 2025 code (e.g. `maryam_src/genai_tigs_diversity/experiments/
+   celebahq_experiment/celebahq_icst_generator.py`, lines 134 / 184), render the seed image with classifier-free
+   guidance 3.5 and every mutant with 1.4. Guidance sets how strongly the image follows the prompt: 1 = plain
+   conditional model, higher = stronger adherence (SD 1.5 default 7.5). We kept it (paper Sec. 4: "as in our previous
+   work").
+   *Stated reason* (App. Implementation Details, carried over from ICST): it "promotes label adherence during mutation
+   and diversity in seed generation". The same paragraph says that higher guidance means closer adherence to the
+   prompt, so 3.5 for seeds and 1.4 for mutants does the opposite: seeds adhere more, mutants less. It does not save
+   compute either (any guidance > 1 runs both the conditional and unconditional pass). The likely real effect, and
+   perhaps the motivation from her preliminary experiments: looser mutants cross the decision boundary more easily,
+   so the search finds failures faster.
+   *Consequence (measured today).* The switch is itself a perturbation. Rendering the unperturbed seed latent at 1.4
+   flips the class for 22% (teddy FP), 9% (pizza FP), 37% (teddy DP) of the valid seeds; these are nearly all the
+   iteration-1 failures (low step 20/21, 7/9, 22/23). Over all arms and tasks, 10-50% of the failures are found at
+   iteration 1, i.e. without search. They inflate effectiveness (RQ3), lower iterations (RQ4), and differ by arm
+   (teddy DP 37% vs FP 22%), so the appendix's "lowers the mean number of iterations of all configurations alike" is
+   not exact. Failures rendered at 1.4 also show the prompt less: CLIP recovers the DP descriptor (3-way, chance 33%)
+   in 58% / 48% / 54% of the seeds (teddy / pizza / CIFAR-10) but 47-53% / 33-42% / 43-45% of the failures.
+   *Not the cause of the null prompt effect:* the DP seed images (3.5) are not more diverse than FP's either
+   (coverage diff -0.06..+0.05, all p>=0.07, all four tasks; scratch copy of t3_perm on seeds/).
+   *In the submitted paper:* only the appendix sentence on iteration-1 failures; flips and arm difference not
+   quantified.
+   *Questions / options for the revision.* Maryam: which preliminary experiments led to 3.5 / 1.4; was a single value
+   tried? Fix options: (i) validate seeds at the mutation guidance (cheapest; removes the artifact); (ii) report
+   iteration-1 failures separately; (iii) one guidance for seeds and mutants (changes search difficulty, rerun).
+   The modern-DM pilot avoids it by design (guidance-distilled models, one setting for seeds and mutants).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
