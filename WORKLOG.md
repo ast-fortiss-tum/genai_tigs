@@ -230,6 +230,19 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    `configs/imagenet_{teddy,pizza}_fp_clow.yaml`, arm `fp-clow`. Completes concept weight {full, reduced} x style
    {off, on}: fp, fp-clow, fp-style-c1, fp-style. Tests the paper's claim that the diversity gain comes from weakening
    the concept adapter. Afterwards: `t3_perm.py` fp vs fp-clow and fp-clow vs fp-style, `clip_proxy.py` (add the arm).
+   Result (done 2026-12-10 05:55; analyses in `runs/main/analysis/t3perm_{fpclow_vs_fp,fpstyle_vs_fpclow}_{teddy,pizza}_n100.*`,
+   `clip_proxy_n100.json` arm `FP(clow)`). Coverage D, fp-clow vs FP (Holm over task x level, per feature):
+   ResNet teddy +0.060 / +0.061 (Holm 0.175 / 0.084), pizza +0.354 / +0.134 (0.0008 / 0.175); CLIP teddy +0.078 /
+   +0.069 (0.036 / 0.0012), pizza +0.321 / +0.057 (0.0008 / 0.33). FP+S vs fp-clow: 0/8 tests with raw p<0.4
+   (diffs -0.024..+0.059). **The diversity gain is the concept weight; the style adapter adds nothing (claim holds).**
+   CLIP label agreement fp-clow vs FP: teddy 66 / 50% vs 87% (Holm 0.003 / 2e-7), pizza 88 / 91% vs 96 / 88% (n.s.);
+   FP+S vs fp-clow: teddy high 67 vs 50% (p=0.018, Holm 0.073), others equal. Label loss is the concept weight too;
+   the style may partly restore it on teddy at the high step (n.s. after Holm).
+   Seeds / iterations of failures (low / high), valid seeds only: teddy FP 91, 46/6; fp-clow 95, 41/4; c1 87, 47/7;
+   FP+S 94, 52/5. Pizza FP 77, 75/13; fp-clow 85, 95/12 (seeds p=0.21, low it. MWU p=0.054); c1 74, 77/13; FP+S 92,
+   122/21 (p=0.01, p<1e-4). Correction to (35)/the paper's RQ4 wording: on pizza the reduced concept weight explains
+   only part of FP+S's extra seeds and slowdown; the rest needs the style adapter on top. Revise the RQ4 sentence in
+   the final version / reviewer response (frozen submission unchanged).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after

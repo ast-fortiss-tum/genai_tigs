@@ -26,11 +26,12 @@ M = Path("runs/main")
 CACHE = M / "analysis" / "clip_proxy"
 MODEL = "openai/clip-vit-large-patch14"
 TASKS = {"cifar10": "cifar10", "imagenet_pizza": "imagenet", "imagenet_teddy": "imagenet", "celebahq": "celeba"}
-ARMS = ("fp", "dp-paper-nostyle", "fp-style", "dp-paper", "dp", "fp-style-c1")
+ARMS = ("fp", "dp-paper-nostyle", "fp-style", "dp-paper", "dp", "fp-style-c1", "fp-clow")
 # paper name -> arm, per task (CelebA has no style adapter: DP = dp-paper there)
 VAR = {"FP": "fp", "DP": "dp-paper-nostyle", "FP+S": "fp-style", "DP+S": "dp-paper", "DP-F3": "dp",
-       "FP+S(c1)": "fp-style-c1"}
-CONTRASTS = [("DP", "FP"), ("FP+S", "FP"), ("DP+S", "FP+S"), ("DP+S", "FP"), ("DP-F3", "FP"), ("FP+S(c1)", "FP")]
+       "FP+S(c1)": "fp-style-c1", "FP(clow)": "fp-clow"}   # FP(clow): concept adapter alone at the +S weight
+CONTRASTS = [("DP", "FP"), ("FP+S", "FP"), ("DP+S", "FP+S"), ("DP+S", "FP"), ("DP-F3", "FP"), ("FP+S(c1)", "FP"),
+             ("FP(clow)", "FP"), ("FP+S", "FP(clow)")]
 LEVELS = ("seed", "low", "high")
 CIFAR = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 TEMPLATES = ["itap of a {}.", "a bad photo of the {}.", "a origami {}.", "a photo of the large {}.",
@@ -46,7 +47,7 @@ CELEBA = {5: ("a photo of a person with bangs.", "a photo of a person with a fri
 def arm_of(t, v):
     if t == "celebahq":
         return {"FP": "fp", "DP": "dp-paper", "DP-F3": "dp"}.get(v)
-    if v == "FP+S(c1)" and not t.startswith("imagenet"):
+    if v in ("FP+S(c1)", "FP(clow)") and not t.startswith("imagenet"):
         return None
     return VAR[v]
 

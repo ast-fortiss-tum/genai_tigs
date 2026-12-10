@@ -940,3 +940,11 @@ no rerun needed for the revision's within-study comparisons.
 ### (37) 2026-12-09: CelebA check run with Maryam's CelebA GA (30 seeds)
 x0.75 on stall + no clamp + her steps: low-step effectiveness 13% (Table 2: 18-25%; ours 57%, p=0.0009), high 73%
 (ours 100%). Explains the effectiveness mismatch; Table 2's ~18 iterations are not reproduced (56 / 70). Not in the paper.
+
+### (38) 2026-12-10: concept weight without style adapter (fp-clow), teddy and pizza, 100 seeds each
+Concept LoRA alone at its +S weight (teddy 0.01, pizza 0.5). Coverage vs FP: higher in 7/8 task x level x feature cells
+(Holm-significant: CLIP teddy low/high, pizza low ResNet/CLIP); FP+S vs fp-clow: no difference in any test. CLIP label
+agreement drops on teddy as with FP+S. Confirms the paper's central claim: diversity and label loss both come from the
+concept weight; the style adds nothing. Caveat: on pizza, fp-clow explains only part of FP+S's seed gain (85 vs 92 vs
+77) and slowdown (95 vs 122 vs 75 low-step iterations); RQ4 wording to be refined after submission.
+
