@@ -281,7 +281,7 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    tried? Fix options: (i) validate seeds at the mutation guidance (cheapest; removes the artifact); (ii) report
    iteration-1 failures separately; (iii) one guidance for seeds and mutants (changes search difficulty, rerun).
    The modern-DM pilot avoids it by design (guidance-distilled models, one setting for seeds and mutants).
-9. **Modern-DM pilot (started 2026-12-10 ~13:15; Andrea: newer DMs take precedence over the sweep):**
+9. **Modern-DM pilot (started 2026-12-10 12:48; Andrea: newer DMs take precedence over the sweep):**
    FLUX.1-schnell (12B, nf4) and SD 3.5 Large Turbo (8B, bf16), both 4-step guidance-distilled (one setting for seeds
    and mutants), 512 px, no concept adapter (none exists), plain fixed prompt "A photo of a teddy bear / a pizza";
    DP = our varied LLM prompts (`prompts/<task>_dp.jsonl`, `--method dp`). Teddy and pizza, 10 seeds per arm; search,
