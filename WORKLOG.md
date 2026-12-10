@@ -243,6 +243,17 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    122/21 (p=0.01, p<1e-4). Correction to (35)/the paper's RQ4 wording: on pizza the reduced concept weight explains
    only part of FP+S's extra seeds and slowdown; the rest needs the style adapter on top. Revise the RQ4 sentence in
    the final version / reviewer response (frozen submission unchanged).
+6. **Concept-weight sweep (future work 1, started 2026-12-10 ~12:45, ~2.5-3 days):** `scripts/queue_cw.sh`, FP with
+   the concept LoRA alone (no style) at 0.1 / 0.25 / 0.5 / 0.75 for teddy and 0.1 / 0.25 / 0.75 for pizza (pizza 0.5 =
+   fp-clow; 1.0 = fp; teddy 0.01 = fp-clow), 100 seeds each, arms `fp-cw010` ... `fp-cw075`, configs
+   `configs/imagenet_{teddy,pizza}_fp_cw*.yaml`. Goal: curve of diversity (t3_perm vs fp) against label preservation
+   (clip_proxy) and seeds/iterations over the concept weight, per task. Afterwards: t3_perm each arm vs fp, clip_proxy
+   with the new arms, plot.
+7. **Future work, to be discussed (logged 2026-12-10, Andrea):** (a) newer diffusion models (SD 3.5 Medium /
+   Flux-schnell): needs new concept LoRAs trained on the new model, pipeline changes (latent shape, no TGate/DeepCache),
+   GA bounds/steps per model; Andrea wants it run, design to be fixed first. (b) Diversity as an explicit search
+   objective (reward failures in uncovered feature-space regions under a label-preservation constraint). (c)
+   Unconstrained LLM prompts (lee2025enhancing). (b) and (c) need more discussion before any run.
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
