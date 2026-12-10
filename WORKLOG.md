@@ -295,6 +295,12 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    Order changed 2026-12-10 17:07 (Andrea): `scripts/queue_flux_sweep_sd35.sh` runs the rest of the FLUX pilot, then
    the concept-weight sweep (`queue_cw.sh`, item 6), then the SD 3.5 pilot (`queue_modern.sh` now takes
    `MODELS=flux|sd35`). The teddy FLUX FP run in progress was detached from the old queue and finishes on its own.
+10. **For the revision, after the FLUX pilot (logged 2026-12-10, Andrea):** (a) add the concept-weight-alone
+   configuration (fp-clow, item 5) to the paper: ResNet coverage vs FP (pizza low +0.35, Holm 0.0008) and FP+S vs
+   fp-clow (all n.s.), seeds/iterations, CLIP proxy; (b) run CIFAR-10 fp-clow (concept 0.7, no style) so the control
+   covers all tasks with a style adapter. Submitted paper (2026-12-10): LoRA framing, LLM only as prompt delivery,
+   ResNet-50 only in the main text (CLIP coverage in the supplementary), p-values reported uncorrected in the main text
+   (Holm-adjusted values remain in the supplementary tables `tab_coverage_full`).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
