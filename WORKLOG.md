@@ -254,6 +254,16 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    GA bounds/steps per model; Andrea wants it run, design to be fixed first. (b) Diversity as an explicit search
    objective (reward failures in uncovered feature-space regions under a label-preservation constraint). (c)
    Unconstrained LLM prompts (lee2025enhancing). (b) and (c) need more discussion before any run.
+8. **Guidance 3.5 (seeds) vs 1.4 (mutants), checked 2026-12-10 (Andrea's question: is it why prompts have no
+   effect?).** (a) Not the cause of the null prompt effect: the SEED images (3.5) of DP are not more diverse than FP's
+   either (coverage diff -0.06..+0.05, all p>=0.07; cifar10, pizza, teddy, celebahq; scratch copy of t3_perm on
+   seeds/). (b) The descriptor is only partly expressed even at 3.5 and fades a little at 1.4: CLIP recovers the DP
+   descriptor (3-way) in 58% / 48% / 54% of seeds (teddy / pizza / cifar10; FP control 20-37%) and 47-53% / 33-42% /
+   43-45% of failures. (c) NEW validity issue: re-rendering the unperturbed seed latent at 1.4 already flips the
+   class for 22% (teddy FP), 9% (pizza FP), 37% (teddy DP) of valid seeds; these are almost all the iteration-1
+   failures (low step 20/21, 7/9, 22/23). 10-50% of all failures per arm are found at iteration 1. So part of the
+   "failures" come from the guidance switch, not the search. Paper: candidate threats sentence (Andrea to decide).
+   Modern-DM pilot: guidance-distilled models use one setting for seeds and mutants, so (c) disappears there.
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
