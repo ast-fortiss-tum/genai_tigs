@@ -1,17 +1,9 @@
-# Auto-generated results (2026-12-10 05:55)
+# Auto-generated results (2026-12-11 11:20)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-07 15:00:36 imagenet_pizza fp-style-c1 -> 100 seeds, attempt 1 (have 0)
-2026-12-08 03:50:03 imagenet_pizza fp-style-c1 exit 0 (have 100/100)
-2026-12-08 03:50:08 pizza fp-style-c1 pushed
-2026-12-08 03:50:08 QUEUE_PIZZA_C1 DONE
-2026-12-08 14:25:18 queue_celeba_maryamga start
-2026-12-08 14:25:18 celebahq fp-maryamga -> 30 seeds, attempt 1 (have 0)
-2026-12-09 06:07:07 celebahq fp-maryamga exit 0 (have 30/30)
-2026-12-09 06:07:12 celebahq fp-maryamga pushed
 2026-12-09 06:07:12 QUEUE_CELEBA_MARYAMGA DONE
 2026-12-09 09:15:23 queue_clow start
 2026-12-09 09:15:23 imagenet_teddy fp-clow -> 100 seeds, attempt 1 (have 0)
@@ -19,6 +11,14 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-09 15:43:49 teddy fp-clow pushed
 2026-12-09 15:43:49 imagenet_pizza fp-clow -> 100 seeds, attempt 1 (have 0)
 2026-12-10 05:55:38 imagenet_pizza fp-clow exit 0 (have 100/100)
+2026-12-10 05:55:43 pizza fp-clow pushed
+2026-12-10 05:55:43 QUEUE_CLOW DONE
+2026-12-10 12:18:34 queue_cw start
+2026-12-10 12:18:34 imagenet_teddy fp-cw025 -> 100 seeds, attempt 1 (have 0)
+2026-12-10 12:20:05 queue_cw stopped by hand (Andrea: newer-DM pilot first; sweep resumes later)
+2026-12-11 03:23:32 queue_cw start
+2026-12-11 03:23:32 imagenet_teddy fp-cw025 -> 100 seeds, attempt 1 (have 0)
+2026-12-11 11:20:17 imagenet_teddy fp-cw025 exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
