@@ -43,6 +43,9 @@ class ModernGenerator:
             from diffusers import StableDiffusion3Pipeline
             pipe = StableDiffusion3Pipeline.from_pretrained(repo, torch_dtype=self.dtype)
             pipe.transformer.to(device)
+            # the bf16 transformer (16 GB) leaves too little room to decode 25 latents at once (OOM, 2026-12-13):
+            # decode one image at a time (same images, slightly slower)
+            pipe.vae.enable_slicing()
         else:
             raise ValueError(f"unknown sd.kind {self.kind!r}")
         pipe.vae.to(device)          # text encoders stay on the CPU
