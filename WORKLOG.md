@@ -301,6 +301,21 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    covers all tasks with a style adapter. Submitted paper (2026-12-10): LoRA framing, LLM only as prompt delivery,
    ResNet-50 only in the main text (CLIP coverage in the supplementary), p-values reported uncorrected in the main text
    and in the supplementary material (Holm-adjusted values removed everywhere, Andrea).
+11. **Unattended plan 2026-12-14 .. 12-29 (approved by Andrea 2026-12-14; back on 12-29).** Branch `revision-runs`
+   (results and logs pushed there, not to main). Status on 12-14: concept-weight sweep done (7 arms x 100, item 6);
+   FLUX pilot done (4 x 10); SD 3.5 pilot failed on 12-13 (CUDA OOM decoding 25 latents next to the bf16
+   transformer), fixed with VAE slicing (same images), relaunched 12-14 18:10, smoke test passes (97-99% valid seeds,
+   8.5 s per 25-image batch, half of FLUX). Queue `scripts/queue_dec.sh` (after the SD 3.5 pilot):
+   (1) CIFAR-10 fp-clow, concept 0.7, no style, 100 seeds (item 10b), `configs/cifar10_fp_clow.yaml`;
+   (2) single-guidance control (item 8, option iii; Andrea: **1.4 for seeds and mutants**), `configs/g14/`, arms
+   `fp-g14`, `fp-style-g14`, `fp-clow-g14`, `dp-g14` on teddy and pizza, 100 seeds each (~65 h);
+   (3) modern DMs to 30 seeds per arm, only for models flagged `runs/modern/SCALEUP_<model>` after the pilot analysis
+   (Andrea: my call; rule: >=80% valid seeds, <=20% noise failures, CLIP descriptor recovery clearly above chance);
+   (4) backlog: CIFAR-10 concept weight 0.1 / 0.35 (`configs/cifar10_fp_cw0{10,35}.yaml`), flagged modern DMs to 50.
+   Analysis alongside (CPU): sweep curve (coverage vs FP with and without iteration-1 failures, CLIP label
+   preservation), FLUX / SD 3.5 FP vs DP coverage, label proxy, descriptor recovery, noise check; draft revision text
+   in `paper/revision/` with additions in blue (a version was already submitted). Not without Andrea: future work
+   (b)/(c) of item 7, new concept LoRAs for the modern DMs, edits to the submitted paper. Progress: dated entries below.
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
