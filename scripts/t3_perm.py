@@ -9,8 +9,10 @@ the same permutation applied to all 10 clusterings; 5,000 permutations, two-side
 over all task x level tests. POST HOC: chosen on 2026-12-02 after the Table-3 means were seen (WORKLOG section 2).
 
 Usage (repo root, CPU): python scripts/t3_perm.py <N> <out.json> [ref_arm] [arm1,arm2] [task1,task2]
-(defaults: ref fp, arms dp,dp-paper,dp-paper-nostyle, all 4 tasks; "fp"/"arm" below = ref / compared arm)"""
-import json, sys
+(defaults: ref fp, arms dp,dp-paper,dp-paper-nostyle, all 4 tasks; "fp"/"arm" below = ref / compared arm)
+Sensitivity (WORKLOG item 11, 2026-12-15): T3_MIN_ITER=2 keeps only failures found at iteration >= 2 in every group
+(drops the iteration-1 failures, i.e. seeds that were already near the boundary). Default 1 = all failures (paper)."""
+import json, os, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, ".")
@@ -25,6 +27,7 @@ ARMS = tuple(sys.argv[4].split(",")) if len(sys.argv) > 4 else ("dp", "dp-paper"
 if len(sys.argv) > 5:
     TASKS = {t: TASKS[t] for t in sys.argv[5].split(",")}
 LEVELS, SEEDS, NPERM = ("low", "high"), range(10), 5000
+MIN_ITER = int(os.environ.get("T3_MIN_ITER", "1"))
 
 
 def recs(t, a):
@@ -34,7 +37,8 @@ def recs(t, a):
 
 def files(t, a, n, lv):
     return [M / f"{t}_{a}" / r["runs"][lv]["file"] for r in recs(t, a)[:n]
-            if r["seed_ok"] and lv in r["runs"] and r["runs"][lv]["failed"]]
+            if r["seed_ok"] and lv in r["runs"] and r["runs"][lv]["failed"]
+            and r["runs"][lv].get("iterations", MIN_ITER) >= MIN_ITER]
 
 
 def D(lab_rows, mask):
@@ -101,4 +105,4 @@ for a in ARMS:
         R = [r for r in results if r["arm"] == a and r["feature"] == en]
         for r, ph in zip(R, holm([r["p"] for r in R])):
             r["p_holm"] = ph
-json.dump(dict(N=N, ref=REF, method=__doc__, results=results), open(out, "w"), indent=1)
+json.dump(dict(N=N, ref=REF, min_iter=MIN_ITER, method=__doc__, results=results), open(out, "w"), indent=1)

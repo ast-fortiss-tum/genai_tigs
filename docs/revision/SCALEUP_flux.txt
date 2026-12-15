@@ -1,0 +1,1 @@
+flagged 2026-12-15 06:50 by the unattended check-in (rule Andrea 2026-12-14): valid 99.0% (smoke, 400 latents), noise 8.8% of failures (CLIP 2-way, 39/40 agreement with visual labels), descriptor recovery DP 85.0% of 60 (binom p 2.0e-16 vs 1/3; FP control 43.3%). Source: runs/modern/analysis/modern_analysis.json

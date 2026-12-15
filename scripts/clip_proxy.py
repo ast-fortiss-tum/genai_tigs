@@ -26,12 +26,14 @@ M = Path("runs/main")
 CACHE = M / "analysis" / "clip_proxy"
 MODEL = "openai/clip-vit-large-patch14"
 TASKS = {"cifar10": "cifar10", "imagenet_pizza": "imagenet", "imagenet_teddy": "imagenet", "celebahq": "celeba"}
-ARMS = ("fp", "dp-paper-nostyle", "fp-style", "dp-paper", "dp", "fp-style-c1", "fp-clow")
+ARMS = ("fp", "dp-paper-nostyle", "fp-style", "dp-paper", "dp", "fp-style-c1", "fp-clow",
+        "fp-cw075", "fp-cw050", "fp-cw035", "fp-cw025", "fp-cw010")   # concept-weight sweep (WORKLOG items 6, 11)
 # paper name -> arm, per task (CelebA has no style adapter: DP = dp-paper there)
 VAR = {"FP": "fp", "DP": "dp-paper-nostyle", "FP+S": "fp-style", "DP+S": "dp-paper", "DP-F3": "dp",
-       "FP+S(c1)": "fp-style-c1", "FP(clow)": "fp-clow"}   # FP(clow): concept adapter alone at the +S weight
+       "FP+S(c1)": "fp-style-c1", "FP(clow)": "fp-clow",   # FP(clow): concept adapter alone at the +S weight
+       **{f"FP(cw0.{w[1:]})": f"fp-cw{w}" for w in ("075", "050", "035", "025", "010")}}   # concept adapter alone
 CONTRASTS = [("DP", "FP"), ("FP+S", "FP"), ("DP+S", "FP+S"), ("DP+S", "FP"), ("DP-F3", "FP"), ("FP+S(c1)", "FP"),
-             ("FP(clow)", "FP"), ("FP+S", "FP(clow)")]
+             ("FP(clow)", "FP"), ("FP+S", "FP(clow)")] + [(f"FP(cw0.{w[1:]})", "FP") for w in ("075", "050", "035", "025", "010")]
 LEVELS = ("seed", "low", "high")
 CIFAR = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 TEMPLATES = ["itap of a {}.", "a bad photo of the {}.", "a origami {}.", "a photo of the large {}.",
@@ -47,8 +49,8 @@ CELEBA = {5: ("a photo of a person with bangs.", "a photo of a person with a fri
 def arm_of(t, v):
     if t == "celebahq":
         return {"FP": "fp", "DP": "dp-paper", "DP-F3": "dp"}.get(v)
-    if v in ("FP+S(c1)", "FP(clow)") and not t.startswith("imagenet"):
-        return None
+    if v == "FP+S(c1)" and not t.startswith("imagenet"):
+        return None      # FP(clow) and the sweep exist for CIFAR-10 too since 2026-12-14; missing runs are skipped
     return VAR[v]
 
 

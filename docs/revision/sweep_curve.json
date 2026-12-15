@@ -1,0 +1,453 @@
+[
+ {
+  "task": "teddy",
+  "arm": "fp",
+  "weight": 1.0,
+  "seeds": 100,
+  "valid": 91,
+  "low": {
+   "fail": 91,
+   "iter1_pct": 23.076923076923077,
+   "median_iter": 36.0,
+   "classes": 41,
+   "label_pct": 86.81318681318682,
+   "cov_resnet50": [
+    0.0,
+    null
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0,
+    null
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 91,
+   "iter1_pct": 41.75824175824176,
+   "median_iter": 3.0,
+   "classes": 47,
+   "label_pct": 86.81318681318682,
+   "cov_resnet50": [
+    0.0,
+    null
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0,
+    null
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "teddy",
+  "arm": "fp-cw075",
+  "weight": 0.75,
+  "seeds": 100,
+  "valid": 88,
+  "low": {
+   "fail": 88,
+   "iter1_pct": 21.59090909090909,
+   "median_iter": 42.0,
+   "classes": 44,
+   "label_pct": 84.0909090909091,
+   "cov_resnet50": [
+    0.0067,
+    0.8374325134973005
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0054,
+    0.8692261547690462
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 88,
+   "iter1_pct": 40.90909090909091,
+   "median_iter": 3.0,
+   "classes": 42,
+   "label_pct": 80.68181818181819,
+   "cov_resnet50": [
+    0.0039,
+    0.8912217556488702
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0114,
+    0.6474705058988203
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "teddy",
+  "arm": "fp-cw050",
+  "weight": 0.5,
+  "seeds": 100,
+  "valid": 91,
+  "low": {
+   "fail": 91,
+   "iter1_pct": 25.274725274725274,
+   "median_iter": 44.0,
+   "classes": 43,
+   "label_pct": 87.91208791208791,
+   "cov_resnet50": [
+    0.0073,
+    0.8110377924415118
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.008,
+    0.7620475904819036
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 91,
+   "iter1_pct": 39.56043956043956,
+   "median_iter": 3.0,
+   "classes": 42,
+   "label_pct": 73.62637362637362,
+   "cov_resnet50": [
+    0.0153,
+    0.485502899420116
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0113,
+    0.5302939412117577
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "teddy",
+  "arm": "fp-cw025",
+  "weight": 0.25,
+  "seeds": 100,
+  "valid": 97,
+  "low": {
+   "fail": 97,
+   "iter1_pct": 26.804123711340207,
+   "median_iter": 36.0,
+   "classes": 46,
+   "label_pct": 67.01030927835052,
+   "cov_resnet50": [
+    0.0821,
+    0.014197160567886422
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0329,
+    0.23475304939012198
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 97,
+   "iter1_pct": 47.422680412371136,
+   "median_iter": 3.0,
+   "classes": 47,
+   "label_pct": 64.94845360824742,
+   "cov_resnet50": [
+    0.063,
+    0.016996600679864027
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0175,
+    0.41611677664467106
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "teddy",
+  "arm": "fp-cw010",
+  "weight": 0.1,
+  "seeds": 100,
+  "valid": 97,
+  "low": {
+   "fail": 97,
+   "iter1_pct": 32.98969072164948,
+   "median_iter": 30.0,
+   "classes": 49,
+   "label_pct": 60.824742268041234,
+   "cov_resnet50": [
+    0.0761,
+    0.027594481103779243
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0448,
+    0.16876624675064986
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 97,
+   "iter1_pct": 49.48453608247423,
+   "median_iter": 2.0,
+   "classes": 51,
+   "label_pct": 61.855670103092784,
+   "cov_resnet50": [
+    0.0734,
+    0.001799640071985603
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0362,
+    0.08438312337532493
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "teddy",
+  "arm": "fp-clow",
+  "weight": 0.01,
+  "seeds": 100,
+  "valid": 95,
+  "low": {
+   "fail": 95,
+   "iter1_pct": 35.78947368421053,
+   "median_iter": 26.0,
+   "classes": 49,
+   "label_pct": 66.3157894736842,
+   "cov_resnet50": [
+    0.0602,
+    0.15816836632673464
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0784,
+    0.018196360727854428
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 95,
+   "iter1_pct": 58.94736842105263,
+   "median_iter": 1.0,
+   "classes": 56,
+   "label_pct": 49.473684210526315,
+   "cov_resnet50": [
+    0.0613,
+    0.028394321135772844
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0685,
+    0.0003999200159968006
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "pizza",
+  "arm": "fp",
+  "weight": 1.0,
+  "seeds": 100,
+  "valid": 77,
+  "low": {
+   "fail": 72,
+   "iter1_pct": 11.688311688311689,
+   "median_iter": 64.5,
+   "classes": 9,
+   "label_pct": 95.83333333333333,
+   "cov_resnet50": [
+    0.0,
+    null
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0,
+    null
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 77,
+   "iter1_pct": 16.883116883116884,
+   "median_iter": 11.0,
+   "classes": 15,
+   "label_pct": 88.31168831168831,
+   "cov_resnet50": [
+    0.0,
+    null
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0,
+    null
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "pizza",
+  "arm": "fp-cw075",
+  "weight": 0.75,
+  "seeds": 100,
+  "valid": 87,
+  "low": {
+   "fail": 83,
+   "iter1_pct": 4.597701149425287,
+   "median_iter": 74.0,
+   "classes": 23,
+   "label_pct": 90.36144578313252,
+   "cov_resnet50": [
+    0.2413,
+    0.003199360127974405
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.2208,
+    0.02559488102379524
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 87,
+   "iter1_pct": 12.64367816091954,
+   "median_iter": 10.0,
+   "classes": 24,
+   "label_pct": 89.65517241379311,
+   "cov_resnet50": [
+    0.0238,
+    0.5280943811237753
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0177,
+    0.7648470305938813
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "pizza",
+  "arm": "fp-clow",
+  "weight": 0.5,
+  "seeds": 100,
+  "valid": 85,
+  "low": {
+   "fail": 84,
+   "iter1_pct": 5.882352941176471,
+   "median_iter": 90.5,
+   "classes": 30,
+   "label_pct": 88.0952380952381,
+   "cov_resnet50": [
+    0.3541,
+    0.0001999600079984003
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.321,
+    0.0001999600079984003
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 85,
+   "iter1_pct": 12.941176470588236,
+   "median_iter": 10.0,
+   "classes": 31,
+   "label_pct": 90.58823529411765,
+   "cov_resnet50": [
+    0.1344,
+    0.08738252349530094
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.0569,
+    0.3333333333333333
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "pizza",
+  "arm": "fp-cw025",
+  "weight": 0.25,
+  "seeds": 100,
+  "valid": 91,
+  "low": {
+   "fail": 88,
+   "iter1_pct": 19.78021978021978,
+   "median_iter": 63.5,
+   "classes": 30,
+   "label_pct": 82.95454545454545,
+   "cov_resnet50": [
+    0.4039,
+    0.0001999600079984003
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.4841,
+    0.0001999600079984003
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 91,
+   "iter1_pct": 21.978021978021978,
+   "median_iter": 8.0,
+   "classes": 36,
+   "label_pct": 76.92307692307692,
+   "cov_resnet50": [
+    0.207,
+    0.0009998000399920016
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.228,
+    0.0001999600079984003
+   ],
+   "cov_clip_it2": null
+  }
+ },
+ {
+  "task": "pizza",
+  "arm": "fp-cw010",
+  "weight": 0.1,
+  "seeds": 100,
+  "valid": 87,
+  "low": {
+   "fail": 86,
+   "iter1_pct": 28.735632183908045,
+   "median_iter": 37.5,
+   "classes": 32,
+   "label_pct": 68.6046511627907,
+   "cov_resnet50": [
+    0.3768,
+    0.0001999600079984003
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.6306,
+    0.0001999600079984003
+   ],
+   "cov_clip_it2": null
+  },
+  "high": {
+   "fail": 87,
+   "iter1_pct": 34.48275862068966,
+   "median_iter": 4.0,
+   "classes": 37,
+   "label_pct": 72.41379310344827,
+   "cov_resnet50": [
+    0.248,
+    0.0001999600079984003
+   ],
+   "cov_resnet50_it2": null,
+   "cov_clip": [
+    0.3336,
+    0.0001999600079984003
+   ],
+   "cov_clip_it2": null
+  }
+ }
+]

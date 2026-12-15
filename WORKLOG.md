@@ -316,6 +316,19 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
    preservation), FLUX / SD 3.5 FP vs DP coverage, label proxy, descriptor recovery, noise check; draft revision text
    in `paper/revision/` with additions in blue (a version was already submitted). Not without Andrea: future work
    (b)/(c) of item 7, new concept LoRAs for the modern DMs, edits to the submitted paper. Progress: dated entries below.
+   - *2026-12-15.* SD 3.5 pilot done 12-14 23:10 (4 x 10). CIFAR-10 fp-clow running (67/100 at 06:47).
+     **Pilot analysis** (`scripts/modern_analysis.py`, `runs/modern/analysis/modern_analysis.json`): both models pass
+     the scale-up rule, so `runs/modern/SCALEUP_{flux,sd35}` were created (reasons inside): valid seeds 99.0% / 97.5%
+     (smoke, 400 latents), noise failures 8.8% / 0% (CLIP 2-way; agrees with the visual labels on 39 of 40 FLUX low
+     failures), DP descriptor recovery 85% / 87% of 60 (binomial p < 1e-15 vs 1/3; FP control of the same seeds 43% /
+     38%). All valid seeds fail; iteration-1 failures <= 1 of 10 per arm (SD 1.5: 6-38). FP vs DP dispersion at 10 seeds:
+     only FLUX pizza seed/low higher for DP (p 0.007 / 0.013); coverage needs the 30-seed runs.
+     **Sweep curve** (`scripts/sweep_curve.py` -> `runs/main/analysis/sweep_curve.{md,png}`; CLIP labels from
+     `clip_proxy_sweep_n100.json`, `scripts/clip_proxy.py` now includes the sweep arms): coverage up as the weight drops
+     (pizza from 0.75, teddy from 0.25), CLIP label agreement down (pizza low 96 -> 69%, teddy 87 -> 61% at 0.1) and
+     iteration-1 failures up (teddy high 42 -> 59% at 0.01). FP+S vs fp-clow: no difference (-0.02..+0.06, p >= 0.42).
+     Iteration>=2 sensitivity running (`T3_MIN_ITER=2` in `scripts/t3_perm.py`, default unchanged).
+     Draft text: `paper/revision/draft_sweep_modern.tex` (blue, not in git).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
    threats sentence that the earlier CelebA human-assessed runs used her x0.75 / no-clamp search. Further runs after
