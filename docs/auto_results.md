@@ -1,12 +1,9 @@
-# Auto-generated results (2026-12-15 10:13)
+# Auto-generated results (2026-12-15 17:28)
 
 Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpretation is in WORKLOG.md).
 
 ## Queue status (last lines of runs/main/status.log)
 ```
-2026-12-12 22:42:10 pizza fp-cw075 pushed
-2026-12-12 22:42:10 imagenet_teddy fp-cw010 -> 100 seeds, attempt 1 (have 0)
-2026-12-13 06:25:41 imagenet_teddy fp-cw010 exit 0 (have 100/100)
 2026-12-13 06:25:46 teddy fp-cw010 pushed
 2026-12-13 06:25:46 imagenet_pizza fp-cw010 -> 100 seeds, attempt 1 (have 0)
 2026-12-13 15:49:54 imagenet_pizza fp-cw010 exit 0 (have 100/100)
@@ -19,6 +16,9 @@ Written by `scripts/auto_summary.py` from `runs/main` (machine snapshot; interpr
 2026-12-14 18:16:45 waiting for pid 2237662 (SD 3.5 pilot)
 2026-12-14 23:10:45 cifar10 fp-clow -> 100 seeds, attempt 1 (have 0)
 2026-12-15 10:13:56 cifar10 fp-clow exit 0 (have 100/100)
+2026-12-15 10:13:59 cifar10 fp-clow pushed
+2026-12-15 10:13:59 imagenet_teddy fp-g14 -> 100 seeds, attempt 1 (have 0)
+2026-12-15 17:28:45 imagenet_teddy fp-g14 exit 0 (have 100/100)
 ```
 
 ## Seeds per arm
