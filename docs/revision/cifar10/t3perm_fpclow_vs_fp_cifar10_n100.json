@@ -1,0 +1,72 @@
+{
+ "N": 100,
+ "ref": "fp",
+ "min_iter": 1,
+ "method": "RQ6 primary test (WORKLOG, 2026-12-02): the paper's Table-3 metric with a permutation test.\n\nMetric (Maryam's compute_diversity_*.py, Andrea's decision of 2026-11-24): KMeans(K, n_init=10, random_state=s) on\nthe union of FP_low, FP_high, ARM_low, ARM_high features (ResNet-50 V2 raw / CLIP L2, classifier-input view);\nper group D_K = coverage x normalised entropy; D = mean over K = 2, 4, ..., 12.\nTest: statistic T = mean over 10 KMeans seeds of (D_arm - D_fp) for one level. Null: the clusterings are fixed\n(they do not depend on the labels); the FP / arm labels of that level's images are permuted (group sizes kept),\nthe same permutation applied to all 10 clusterings; 5,000 permutations, two-sided. Holm per arm and feature space\nover all task x level tests. POST HOC: chosen on 2026-12-02 after the Table-3 means were seen (WORKLOG section 2).\n\nUsage (repo root, CPU): python scripts/t3_perm.py <N> <out.json> [ref_arm] [arm1,arm2] [task1,task2]\n(defaults: ref fp, arms dp,dp-paper,dp-paper-nostyle, all 4 tasks; \"fp\"/\"arm\" below = ref / compared arm)\nSensitivity (WORKLOG item 11, 2026-12-15): T3_MIN_ITER=2 keeps only failures found at iteration >= 2 in every group\n(drops the iteration-1 failures, i.e. seeds that were already near the boundary). Default 1 = all failures (paper).",
+ "results": [
+  {
+   "task": "cifar10",
+   "ref": "fp",
+   "arm": "fp-clow",
+   "level": "low",
+   "feature": "resnet50",
+   "n_seeds": 100,
+   "n_fp": 85,
+   "n_arm": 73,
+   "D_fp": 0.8810914328088829,
+   "D_arm": 0.8345856103206003,
+   "diff": -0.04650582248828261,
+   "arm_higher_seeds": 1,
+   "p": 0.04239152169566087,
+   "p_holm": 0.04239152169566087
+  },
+  {
+   "task": "cifar10",
+   "ref": "fp",
+   "arm": "fp-clow",
+   "level": "high",
+   "feature": "resnet50",
+   "n_seeds": 100,
+   "n_fp": 90,
+   "n_arm": 80,
+   "D_fp": 0.8780485234023997,
+   "D_arm": 0.9220832243746468,
+   "diff": 0.044034700972247084,
+   "arm_higher_seeds": 10,
+   "p": 0.013397320535892822,
+   "p_holm": 0.026794641071785644
+  },
+  {
+   "task": "cifar10",
+   "ref": "fp",
+   "arm": "fp-clow",
+   "level": "low",
+   "feature": "clip",
+   "n_seeds": 100,
+   "n_fp": 85,
+   "n_arm": 73,
+   "D_fp": 0.9142524627728881,
+   "D_arm": 0.8670234130915195,
+   "diff": -0.047229049681368415,
+   "arm_higher_seeds": 0,
+   "p": 0.02979404119176165,
+   "p_holm": 0.02979404119176165
+  },
+  {
+   "task": "cifar10",
+   "ref": "fp",
+   "arm": "fp-clow",
+   "level": "high",
+   "feature": "clip",
+   "n_seeds": 100,
+   "n_fp": 90,
+   "n_arm": 80,
+   "D_fp": 0.8610814465150798,
+   "D_arm": 0.92987198083909,
+   "diff": 0.06879053432401003,
+   "arm_higher_seeds": 10,
+   "p": 0.0005998800239952009,
+   "p_holm": 0.0011997600479904018
+  }
+ ]
+}

@@ -27,13 +27,17 @@ CACHE = M / "analysis" / "clip_proxy"
 MODEL = "openai/clip-vit-large-patch14"
 TASKS = {"cifar10": "cifar10", "imagenet_pizza": "imagenet", "imagenet_teddy": "imagenet", "celebahq": "celeba"}
 ARMS = ("fp", "dp-paper-nostyle", "fp-style", "dp-paper", "dp", "fp-style-c1", "fp-clow",
-        "fp-cw075", "fp-cw050", "fp-cw035", "fp-cw025", "fp-cw010")   # concept-weight sweep (WORKLOG items 6, 11)
+        "fp-cw075", "fp-cw050", "fp-cw035", "fp-cw025", "fp-cw010",   # concept-weight sweep (WORKLOG items 6, 11)
+        "fp-g14", "fp-style-g14", "fp-clow-g14", "dp-g14")   # single guidance 1.4 for seeds and mutants (item 11)
 # paper name -> arm, per task (CelebA has no style adapter: DP = dp-paper there)
 VAR = {"FP": "fp", "DP": "dp-paper-nostyle", "FP+S": "fp-style", "DP+S": "dp-paper", "DP-F3": "dp",
        "FP+S(c1)": "fp-style-c1", "FP(clow)": "fp-clow",   # FP(clow): concept adapter alone at the +S weight
-       **{f"FP(cw0.{w[1:]})": f"fp-cw{w}" for w in ("075", "050", "035", "025", "010")}}   # concept adapter alone
+       **{f"FP(cw0.{w[1:]})": f"fp-cw{w}" for w in ("075", "050", "035", "025", "010")},   # concept adapter alone
+       "FP@1.4": "fp-g14", "FP+S@1.4": "fp-style-g14", "FP(clow)@1.4": "fp-clow-g14", "DP-F3@1.4": "dp-g14"}
 CONTRASTS = [("DP", "FP"), ("FP+S", "FP"), ("DP+S", "FP+S"), ("DP+S", "FP"), ("DP-F3", "FP"), ("FP+S(c1)", "FP"),
-             ("FP(clow)", "FP"), ("FP+S", "FP(clow)")] + [(f"FP(cw0.{w[1:]})", "FP") for w in ("075", "050", "035", "025", "010")]
+             ("FP(clow)", "FP"), ("FP+S", "FP(clow)")] + [(f"FP(cw0.{w[1:]})", "FP") for w in ("075", "050", "035", "025", "010")] \
+    + [("FP+S@1.4", "FP@1.4"), ("FP(clow)@1.4", "FP@1.4"), ("DP-F3@1.4", "FP@1.4"), ("FP+S@1.4", "FP(clow)@1.4"),
+       ("FP@1.4", "FP"), ("FP+S@1.4", "FP+S")]
 LEVELS = ("seed", "low", "high")
 CIFAR = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 TEMPLATES = ["itap of a {}.", "a bad photo of the {}.", "a origami {}.", "a photo of the large {}.",
@@ -49,7 +53,7 @@ CELEBA = {5: ("a photo of a person with bangs.", "a photo of a person with a fri
 def arm_of(t, v):
     if t == "celebahq":
         return {"FP": "fp", "DP": "dp-paper", "DP-F3": "dp"}.get(v)
-    if v == "FP+S(c1)" and not t.startswith("imagenet"):
+    if (v == "FP+S(c1)" or v.endswith("@1.4")) and not t.startswith("imagenet"):
         return None      # FP(clow) and the sweep exist for CIFAR-10 too since 2026-12-14; missing runs are skipped
     return VAR[v]
 

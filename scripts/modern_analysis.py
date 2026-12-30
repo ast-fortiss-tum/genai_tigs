@@ -32,6 +32,7 @@ MODELS = {"sd15": None, "flux": "flux", "sd35": "sd35"}
 TEMPLATES = ["itap of a {}.", "a bad photo of the {}.", "a origami {}.", "a photo of the large {}.",
              "a {} in a video game.", "art of the {}.", "a photo of the small {}."]
 NOISE = ["random noise.", "a noisy static pattern.", "an abstract texture of colorful pixels.", "television static."]
+PILOT = 10                 # visual noise labels exist for the 10 pilot seeds only (n = 0..9)
 VISUAL_NOISE = {("flux", "imagenet_teddy", "fp", n) for n in (1, 6, 7, 8)} | {("flux", "imagenet_teddy", "dp", 7)}
 
 torch.set_num_threads(14)
@@ -148,7 +149,8 @@ for task in TASKS:
                              noise=sum(is_noise[i] for i in idx))
                     for i in idx:
                         if model in ("flux", "sd35") or lv == "low":
-                            vis = (model, task, arm, its[i][0]) in VISUAL_NOISE if model == "flux" and lv == "low" else None
+                            vis = ((model, task, arm, its[i][0]) in VISUAL_NOISE
+                                   if model == "flux" and lv == "low" and its[i][0] < PILOT else None)
                             noise_check.append(dict(model=model, task=task, arm=arm, n=its[i][0], level=lv,
                                                     clip_noise=bool(is_noise[i]), visual_noise=vis))
                 tgt = [(i, dp_desc.get(its[i][0])) for i in idx]

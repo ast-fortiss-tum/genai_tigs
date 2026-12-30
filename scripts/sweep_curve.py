@@ -15,8 +15,9 @@ import numpy as np
 A, M = Path("runs/main/analysis"), Path("runs/main")
 N = 100
 WEIGHTS = {"imagenet_teddy": {"fp": 1.0, "fp-cw075": .75, "fp-cw050": .5, "fp-cw025": .25, "fp-cw010": .1, "fp-clow": .01},
-           "imagenet_pizza": {"fp": 1.0, "fp-cw075": .75, "fp-clow": .5, "fp-cw025": .25, "fp-cw010": .1}}
-SHORT = {"imagenet_teddy": "teddy", "imagenet_pizza": "pizza"}
+           "imagenet_pizza": {"fp": 1.0, "fp-cw075": .75, "fp-clow": .5, "fp-cw025": .25, "fp-cw010": .1},
+           "cifar10": {"fp": 1.0, "fp-clow": .7, "fp-cw035": .35, "fp-cw010": .1}}   # CIFAR-10 added 2026-12-30
+SHORT = {"imagenet_teddy": "teddy", "imagenet_pizza": "pizza", "cifar10": "cifar10"}
 
 
 def load(p):
@@ -35,7 +36,8 @@ def t3(task, miniter=False):
     return out
 
 
-clip = load(A / "clip_proxy_sweep_n100.json")["summary"]
+clip = (load(A / "clip_proxy_dec30_n100.json") or load(A / "clip_proxy_dec15_n100.json")
+        or load(A / "clip_proxy_sweep_n100.json"))["summary"]
 rows = []
 for task, ws in WEIGHTS.items():
     cov, cov2 = t3(task), t3(task, True)
@@ -78,20 +80,21 @@ print("\n".join(md))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-COL = {"teddy": "#257de0", "pizza": "#f47230"}           # categorical slots 1-2 (validated pair)
+COL = {"teddy": "#257de0", "pizza": "#f47230", "cifar10": "#00b894"}   # categorical slots 1-3 in fixed order
 LS = {"low": "-", "high": "--"}
 panels = [("coverage diff vs FP (ResNet-50)", lambda x: (x["cov_resnet50"] or (None,))[0]),
           ("CLIP label agreement (%)", lambda x: x["label_pct"]),
           ("iteration-1 failures (% of valid seeds)", lambda x: x["iter1_pct"])]
 fig, axs = plt.subplots(1, 3, figsize=(12, 3.4), constrained_layout=True)
 for ax, (title, get) in zip(axs, panels):
-    for t in ("teddy", "pizza"):
+    for t in ("teddy", "pizza", "cifar10"):
         for lv in ("low", "high"):
             pts = sorted((r["weight"], get(r[lv])) for r in rows if r["task"] == t and get(r[lv]) is not None)
             if pts:
                 xs, ys = zip(*pts)
                 ax.plot(xs, ys, LS[lv], color=COL[t], lw=2, marker="o", ms=5, label=f"{t} {lv}")
     ax.set_xscale("log"); ax.set_xticks([.01, .1, .25, .5, 1]); ax.set_xticklabels(["0.01", "0.1", "0.25", "0.5", "1"])
+    ax.minorticks_off()
     ax.invert_xaxis(); ax.set_xlabel("concept LoRA weight"); ax.set_title(title, fontsize=10, loc="left")
     ax.grid(alpha=.25, lw=.5)
     for s in ("top", "right"):

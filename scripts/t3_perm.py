@@ -11,7 +11,8 @@ over all task x level tests. POST HOC: chosen on 2026-12-02 after the Table-3 me
 Usage (repo root, CPU): python scripts/t3_perm.py <N> <out.json> [ref_arm] [arm1,arm2] [task1,task2]
 (defaults: ref fp, arms dp,dp-paper,dp-paper-nostyle, all 4 tasks; "fp"/"arm" below = ref / compared arm)
 Sensitivity (WORKLOG item 11, 2026-12-15): T3_MIN_ITER=2 keeps only failures found at iteration >= 2 in every group
-(drops the iteration-1 failures, i.e. seeds that were already near the boundary). Default 1 = all failures (paper)."""
+(drops the iteration-1 failures, i.e. seeds that were already near the boundary). Default 1 = all failures (paper).
+Modern DMs (2026-12-30): T3_RUNS=runs/modern, ref flux_fp, arm flux_dp (directories runs/modern/<task>_<model>_<arm>)."""
 import json, os, sys
 from pathlib import Path
 import numpy as np
@@ -21,13 +22,15 @@ from dptig.metrics import ClipExtractor, ResNetExtractor, K_LIST, load_images, p
 
 N, out = int(sys.argv[1]), sys.argv[2]
 REF = sys.argv[3] if len(sys.argv) > 3 else "fp"
-M = Path("runs/main")
+M = Path(os.environ.get("T3_RUNS", "runs/main"))   # T3_RUNS=runs/modern, arms <model>_<arm> (e.g. flux_fp, flux_dp)
 TASKS = {"cifar10": "cifar10", "imagenet_pizza": "imagenet", "imagenet_teddy": "imagenet", "celebahq": "celeba"}
 ARMS = tuple(sys.argv[4].split(",")) if len(sys.argv) > 4 else ("dp", "dp-paper", "dp-paper-nostyle")
 if len(sys.argv) > 5:
     TASKS = {t: TASKS[t] for t in sys.argv[5].split(",")}
 LEVELS, SEEDS, NPERM = ("low", "high"), range(10), 5000
 MIN_ITER = int(os.environ.get("T3_MIN_ITER", "1"))
+# T3_EXCLUDE=<file>: one failure-image path per line to leave out (e.g. CLIP-flagged noise images, 2026-12-30)
+EXCL = set(Path(os.environ["T3_EXCLUDE"]).read_text().split()) if os.environ.get("T3_EXCLUDE") else set()
 
 
 def recs(t, a):
@@ -38,7 +41,8 @@ def recs(t, a):
 def files(t, a, n, lv):
     return [M / f"{t}_{a}" / r["runs"][lv]["file"] for r in recs(t, a)[:n]
             if r["seed_ok"] and lv in r["runs"] and r["runs"][lv]["failed"]
-            and r["runs"][lv].get("iterations", MIN_ITER) >= MIN_ITER]
+            and r["runs"][lv].get("iterations", MIN_ITER) >= MIN_ITER
+            and str(M / f"{t}_{a}" / r["runs"][lv]["file"]) not in EXCL]
 
 
 def D(lab_rows, mask):
@@ -105,4 +109,4 @@ for a in ARMS:
         R = [r for r in results if r["arm"] == a and r["feature"] == en]
         for r, ph in zip(R, holm([r["p"] for r in R])):
             r["p_holm"] = ph
-json.dump(dict(N=N, ref=REF, min_iter=MIN_ITER, method=__doc__, results=results), open(out, "w"), indent=1)
+json.dump(dict(N=N, ref=REF, min_iter=MIN_ITER, excluded=len(EXCL), method=__doc__, results=results), open(out, "w"), indent=1)

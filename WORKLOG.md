@@ -327,7 +327,28 @@ non-factor. Option 1 (replication / negative result) is now backed by a complete
      `clip_proxy_sweep_n100.json`, `scripts/clip_proxy.py` now includes the sweep arms): coverage up as the weight drops
      (pizza from 0.75, teddy from 0.25), CLIP label agreement down (pizza low 96 -> 69%, teddy 87 -> 61% at 0.1) and
      iteration-1 failures up (teddy high 42 -> 59% at 0.01). FP+S vs fp-clow: no difference (-0.02..+0.06, p >= 0.42).
-     Iteration>=2 sensitivity running (`T3_MIN_ITER=2` in `scripts/t3_perm.py`, default unchanged).
+     Iteration>=2 sensitivity (`T3_MIN_ITER=2` in `scripts/t3_perm.py`, default unchanged; 12:47): **teddy's increase
+     disappears** without iteration-1 failures (all weights and FP+S vs FP: -0.07..+0.03, p >= 0.09, ResNet and CLIP);
+     pizza's remains (low +0.31..+0.41, p <= 0.002). CIFAR-10 fp-clow done (100/100); t3_perm and clip_proxy running.
+   - *2026-12-30 (Andrea back).* **Gap:** the six-hourly check-ins after 12-15 12:47 did not run (the session queued
+     them); the queue itself finished alone (`QUEUE_DEC DONE` 12-22 23:50, every arm at target on attempt 1, all
+     auto_results pushed); GPU idle 12-23..12-30; analysis below run on 12-30 at Andrea's request.
+     **Modern DMs, 50 seeds** (`runs/modern/analysis/modern_analysis_n50.json`, `t3perm_{flux,sd35}_dp_vs_fp_n50*.json`;
+     `scripts/t3_perm.py` gained `T3_RUNS` and `T3_EXCLUDE`, defaults unchanged): valid seeds 199/200 FLUX, 195/200
+     SD 3.5; all valid seeds fail at both steps; iteration-1 failures 6/398 and 14/390; DP descriptor recovery 75% / 80%
+     (FP control 37% / 36%). Coverage DP vs FP: FLUX teddy low CLIP +0.23 (p 0.004, Holm 0.015), pizza high ResNet
+     +0.22 (p 0.037, Holm 0.15), other 6 n.s.; SD 3.5 never higher, pizza low ResNet -0.19 (p 0.033, Holm 0.13).
+     Iteration>=2: same. FLUX FP has many noise-like failures (teddy 26/100 vs DP 6/100); without CLIP-flagged noise
+     images (post hoc, `noise_exclude.txt`, 43 images) FLUX DP > FP in 6/8 (+0.11..+0.50, Holm <= 0.05), SD 3.5 n.s.
+     **Single guidance 1.4** (`t3perm_g14_*`, `t3perm_fp*g14_vs_*`, `clip_proxy_dec30_n100.json`): by construction the
+     search only differs in which seeds are valid (same latent, mutants at 1.4 in both): every seed valid at 3.5 but not
+     at 1.4 is a low-step iteration-1 failure of the 3.5 run (all 8 arms, e.g. teddy FP 20/20), and seeds valid in both
+     give identical searches (FP, FP+S, fp-clow; DP and pizza FP differ, LLM prompts / older run). Coverage vs fp-g14:
+     teddy nothing (FP+S, fp-clow, DP: all p >= 0.23); pizza FP+S +0.29 low ResNet (p 0.008), fp-clow +0.32 (p 0.0002),
+     FP+S vs fp-clow n.s. (p >= 0.56), DP n.s. FP-g14 vs FP and FP+S-g14 vs FP+S: no difference (p >= 0.40).
+     **CIFAR-10 sweep** (weights 1, 0.7, 0.35, 0.1; `sweep_curve.{md,png}` now with CIFAR-10): no trend (ResNet
+     -0.05..+0.04), iteration-1 failures up to 73% (high, 0.1).
+     Draft text updated: `paper/revision/draft_sweep_modern.tex` (blue; noise exclusion flagged as post hoc).
      Draft text: `paper/revision/draft_sweep_modern.tex` (blue, not in git).
 4. **Paper frozen for the 2026-12-10 deadline** (2026-12-08): TBD fallbacks in place (style adapter = "task-specific
    style adapter of the original DP-TIG implementation"; Fig. 2 note dropped; TODO(Maryam) comments in build.py) and a
